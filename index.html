@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maison Rosavelle — Hair & Beauty Atelier · Milano</title>
-
-<!-- Google Fonts -->
+<!-- ============================================================
+     MAISON ROSAVELLE — Shopify Custom Liquid (Dawn-safe)
+     Languages: EN (default) · IT · HY · RU
+     Paste this whole block into a Custom Liquid section.
+     ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Noto+Serif+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================
-   LANGUAGE SWITCHING LOGIC (SAFE FOR SHOPIFY)
-   ============================================ */
-/* Default: Show English, Hide Russian */
-.text-ru { display: none !important; }
-.text-en { display: inline-block; } /* Use inline-block to respect layout */
-
-/* When Russian is active (Shopify sets html lang="ru") */
-html[lang^="ru"] .text-en { display: none !important; }
-html[lang^="ru"] .text-ru { display: inline-block !important; }
-
-/* Specific overrides for block-level elements if needed */
-h1.text-en, h2.text-en, p.text-en, span.block-text-en { display: block; }
-h1.text-ru, h2.text-ru, p.text-ru, span.block-text-ru { display: none; }
-
-html[lang^="ru"] h1.text-en, 
-html[lang^="ru"] h2.text-en, 
-html[lang^="ru"] p.text-en, 
-html[lang^="ru"] span.block-text-en { display: none !important; }
-
-html[lang^="ru"] h1.text-ru, 
-html[lang^="ru"] h2.text-ru, 
-html[lang^="ru"] p.text-ru, 
-html[lang^="ru"] span.block-text-ru { display: block !important; }
-
-
 /* ============================================
    CSS VARIABLES — BEIGE / BLACK / GOLD / CHAMPAGNE
    ============================================ */
@@ -65,73 +36,95 @@ html[lang^="ru"] span.block-text-ru { display: block !important; }
     --transition-slow: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Scoped reset — cannot affect the rest of the Shopify theme */
+.mr-site, .mr-site *, .mr-site *::before, .mr-site *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
-body {
+.mr-site {
     font-family: 'Cormorant Garamond', serif;
     font-size: 18px;
     line-height: 1.7;
     color: var(--ink);
     background: var(--black);
     overflow-x: hidden;
+    position: relative;
 }
 
-h1, h2, h3, h4 {
+.mr-site h1, .mr-site h2, .mr-site h3, .mr-site h4 {
     font-family: 'Playfair Display', serif;
     font-weight: 500;
     letter-spacing: 0.5px;
     color: var(--black);
 }
 
-.script { font-family: 'Pinyon Script', cursive; }
+.mr-site .script { font-family: 'Pinyon Script', cursive; }
+
+/* ============================================
+   LANGUAGE SWITCHING — English is default
+   ============================================ */
+.mr-site .text-it, .mr-site .text-hy, .mr-site .text-ru { display: none; }
+
+html[lang^="it"] .mr-site .text-en { display: none; }
+html[lang^="it"] .mr-site .text-it { display: block; }
+html[lang^="it"] .mr-site span.text-it { display: inline; }
+
+html[lang^="hy"] .mr-site .text-en { display: none; }
+html[lang^="hy"] .mr-site .text-hy { display: block; }
+html[lang^="hy"] .mr-site span.text-hy { display: inline; }
+
+html[lang^="ru"] .mr-site .text-en { display: none; }
+html[lang^="ru"] .mr-site .text-ru { display: block; }
+html[lang^="ru"] .mr-site span.text-ru { display: inline; }
+
+/* Script-font fallbacks so Cyrillic / Armenian stay elegant */
+html[lang^="hy"] .mr-site .text-hy { font-family: 'Noto Serif Armenian', 'Cormorant Garamond', serif; }
+html[lang^="ru"] .mr-site .form-section h4 .text-ru,
+html[lang^="ru"] .mr-site .info-item .label .text-ru { font-family: 'Playfair Display', serif; font-style: italic; }
 
 /* ============================================
    CINEMATIC HERO REVEAL — Animations
    ============================================ */
-@keyframes heroReveal {
+@keyframes mrHeroReveal {
     0% { opacity: 0; transform: scale(1.15); }
     100% { opacity: 1; transform: scale(1); }
 }
-
-@keyframes fadeUp {
+@keyframes mrFadeUp {
     0% { opacity: 0; transform: translateY(40px); }
     100% { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes fadeIn {
+@keyframes mrFadeIn {
     0% { opacity: 0; }
     100% { opacity: 1; }
 }
-
-@keyframes kenBurns {
+@keyframes mrKenBurns {
     0% { transform: scale(1) translate(0, 0); }
     50% { transform: scale(1.08) translate(-1%, -1%); }
     100% { transform: scale(1) translate(0, 0); }
 }
-
-@keyframes shimmer {
+@keyframes mrShimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
 }
-
-@keyframes drawLine {
+@keyframes mrDrawLine {
     0% { width: 0; }
     100% { width: 100%; }
 }
-
-@keyframes floatIn {
+@keyframes mrFloatIn {
     0% { opacity: 0; transform: translateY(30px) scale(0.95); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
 }
+@keyframes mrPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+}
 
-.reveal {
+.mr-site .reveal {
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 1s ease, transform 1s ease;
 }
-.reveal.visible {
+.mr-site .reveal.visible {
     opacity: 1;
     transform: translateY(0);
 }
@@ -139,7 +132,7 @@ h1, h2, h3, h4 {
 /* ============================================
    NAVIGATION
    ============================================ */
-nav {
+.mr-site nav {
     position: fixed;
     top: 0; left: 0; right: 0;
     background: rgba(10, 10, 10, 0.92);
@@ -148,10 +141,9 @@ nav {
     border-bottom: 1px solid rgba(232, 212, 160, 0.2);
     z-index: 1000;
     padding: 1.1rem 0;
-    animation: fadeIn 1.5s ease 0.5s both;
+    animation: mrFadeIn 1.5s ease 0.5s both;
 }
-
-nav .container {
+.mr-site nav .container {
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 2.5rem;
@@ -159,25 +151,21 @@ nav .container {
     justify-content: space-between;
     align-items: center;
 }
-
-nav .logo {
+.mr-site nav .logo {
     font-family: 'Pinyon Script', cursive;
     font-size: 2rem;
     color: var(--champagne);
     text-decoration: none;
     line-height: 1;
 }
-
-nav .logo span { color: var(--gold); }
-
-nav ul {
+.mr-site nav .logo span { color: var(--gold); }
+.mr-site nav ul {
     list-style: none;
     display: flex;
     gap: 2.2rem;
     align-items: center;
 }
-
-nav ul li a {
+.mr-site nav ul li a {
     text-decoration: none;
     color: var(--beige);
     font-family: 'Cormorant Garamond', serif;
@@ -188,8 +176,2215 @@ nav ul li a {
     position: relative;
     transition: var(--transition);
 }
-
-nav ul li a::after {
+.mr-site nav ul li a::after {
     content: '';
     position: absolute;
-    bottom: -6px; left
+    bottom: -6px; left: 50%;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+.mr-site nav ul li a:hover { color: var(--champagne); }
+.mr-site nav ul li a:hover::after { width: 100%; }
+.mr-site .nav-social {
+    display: flex;
+    gap: 0.75rem;
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(232, 212, 160, 0.2);
+}
+.mr-site .nav-social a {
+    width: 34px; height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--champagne);
+    border: 1px solid rgba(232, 212, 160, 0.3);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+.mr-site .nav-social a:hover {
+    background: var(--champagne);
+    color: var(--black);
+    transform: translateY(-2px);
+    border-color: var(--champagne);
+}
+.mr-site .nav-social svg { width: 15px; height: 15px; }
+
+/* ============================================
+   HERO — Cinematic Reveal
+   ============================================ */
+.mr-site .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--black);
+}
+.mr-site .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('sunriseforever-beauty-salon-4043096_1920.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: mrHeroReveal 2.5s ease-out forwards, mrKenBurns 20s ease-in-out infinite 2.5s;
+    filter: brightness(0.55) contrast(1.1);
+}
+.mr-site .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at center, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.75) 100%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.6) 100%);
+}
+.mr-site .hero-frame {
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(232, 212, 160, 0.3);
+    pointer-events: none;
+    animation: mrFadeIn 2s ease 1s both;
+}
+.mr-site .hero-frame::before, .mr-site .hero-frame::after {
+    content: '';
+    position: absolute;
+    width: 80px; height: 80px;
+    border: 1px solid var(--champagne);
+    opacity: 0.6;
+}
+.mr-site .hero-frame::before {
+    top: -1px; left: -1px;
+    border-right: none; border-bottom: none;
+}
+.mr-site .hero-frame::after {
+    bottom: -1px; right: -1px;
+    border-left: none; border-top: none;
+}
+.mr-site .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+}
+.mr-site .hero .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 2rem;
+    display: inline-block;
+    padding: 0 2rem;
+    position: relative;
+    opacity: 0;
+    animation: mrFadeUp 1.2s ease 0.8s forwards;
+}
+.mr-site .hero .eyebrow::before, .mr-site .hero .eyebrow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px; height: 1px;
+    background: var(--champagne);
+}
+.mr-site .hero .eyebrow::before { left: -35px; }
+.mr-site .hero .eyebrow::after { right: -35px; }
+.mr-site .hero h1 {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 8rem;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    color: var(--beige);
+    opacity: 0;
+    animation: mrFadeUp 1.5s ease 1.2s forwards;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.mr-site .hero h1 .accent {
+    background: linear-gradient(90deg, var(--champagne-shine) 0%, var(--champagne) 50%, var(--champagne-shine) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: mrShimmer 6s linear infinite;
+}
+.mr-site .hero .tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--beige);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: mrFadeUp 1.2s ease 1.6s forwards;
+}
+.mr-site .hero .subtitle {
+    font-size: 0.95rem;
+    color: var(--champagne);
+    margin-bottom: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0;
+    animation: mrFadeUp 1.2s ease 1.8s forwards;
+}
+.mr-site .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    opacity: 0;
+    animation: mrFadeUp 1.2s ease 2.1s forwards;
+}
+.mr-site .btn {
+    display: inline-block;
+    padding: 1.1rem 2.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--champagne);
+    background: transparent;
+    color: var(--champagne);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+.mr-site .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(232, 212, 160, 0.3), transparent);
+    transition: left 0.6s;
+}
+.mr-site .btn:hover::before { left: 100%; }
+.mr-site .btn:hover {
+    background: var(--champagne);
+    color: var(--black);
+    box-shadow: 0 10px 30px rgba(232, 212, 160, 0.3);
+}
+.mr-site .btn-dark {
+    background: var(--black);
+    color: var(--champagne);
+    border-color: var(--black);
+}
+.mr-site .btn-dark:hover {
+    background: var(--black-soft);
+    color: var(--champagne-light);
+    border-color: var(--black-soft);
+}
+.mr-site .btn-filled {
+    background: var(--champagne);
+    color: var(--black);
+    border-color: var(--champagne);
+}
+.mr-site .btn-filled:hover {
+    background: var(--champagne-light);
+    color: var(--black);
+}
+.mr-site .hero-sublink {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--beige);
+    opacity: 0.8;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: var(--transition);
+    border-bottom: 1px dotted rgba(232, 212, 160, 0.4);
+    padding-bottom: 2px;
+}
+.mr-site .hero-sublink:hover {
+    color: var(--champagne);
+    opacity: 1;
+}
+.mr-site .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--champagne);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: mrFadeIn 1.5s ease 2.8s forwards;
+    z-index: 2;
+}
+.mr-site .scroll-indicator::after {
+    content: '';
+    display: block;
+    width: 1px; height: 40px;
+    background: var(--champagne);
+    margin: 10px auto 0;
+    animation: mrDrawLine 2s ease 3s forwards;
+    transform-origin: top;
+    width: 0;
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+.mr-site section {
+    padding: 7rem 2rem;
+    position: relative;
+}
+.mr-site .section-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.mr-site .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.mr-site .section-eyebrow {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.2rem;
+    color: var(--gold-dark);
+    display: block;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+.mr-site .section-title {
+    font-size: 3rem;
+    color: var(--black);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+.mr-site .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto;
+}
+.mr-site .filigree {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2.5rem auto;
+    max-width: 400px;
+    gap: 1rem;
+}
+.mr-site .filigree::before, .mr-site .filigree::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+}
+.mr-site .filigree svg {
+    width: 40px;
+    height: 40px;
+    color: var(--gold-dark);
+}
+
+/* ============================================
+   FRAMED LIGHT SECTIONS
+   ============================================ */
+.mr-site .framed-section {
+    position: relative;
+    background: var(--beige);
+    padding: 7rem 2rem;
+    margin: 0;
+}
+.mr-site .framed-section .frame-container {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    background: var(--beige-soft);
+    padding: 5rem 3rem;
+    border: 1px solid var(--black);
+    box-shadow:
+        0 0 0 8px var(--beige),
+        0 0 0 9px var(--black),
+        0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.mr-site .framed-section .frame-container::before,
+.mr-site .framed-section .frame-container::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--black);
+    pointer-events: none;
+    z-index: 5;
+}
+.mr-site .framed-section .frame-container::before {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+}
+.mr-site .framed-section .frame-container::after {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+}
+.mr-site .frame-corners {
+    position: relative;
+}
+.mr-site .frame-corners::before,
+.mr-site .frame-corners::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--black);
+    pointer-events: none;
+    z-index: 5;
+}
+.mr-site .frame-corners::before {
+    top: 15px;
+    right: 15px;
+    border-left: none;
+    border-bottom: none;
+}
+.mr-site .frame-corners::after {
+    bottom: 15px;
+    left: 15px;
+    border-right: none;
+    border-top: none;
+}
+.mr-site .corner-ornament {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    pointer-events: none;
+    z-index: 6;
+}
+.mr-site .corner-ornament svg {
+    width: 100%;
+    height: 100%;
+    color: var(--black);
+}
+.mr-site .corner-ornament.top-left { top: 5px; left: 5px; }
+.mr-site .corner-ornament.top-right { top: 5px; right: 5px; transform: scaleX(-1); }
+.mr-site .corner-ornament.bottom-left { bottom: 5px; left: 5px; transform: scaleY(-1); }
+.mr-site .corner-ornament.bottom-right { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+/* ============================================
+   THE ATELIER (About)
+   ============================================ */
+.mr-site .atelier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+}
+.mr-site .atelier-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border: 1px solid var(--black);
+    box-shadow: var(--shadow-deep);
+}
+.mr-site .atelier-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s ease;
+}
+.mr-site .atelier-image:hover img {
+    transform: scale(1.05);
+}
+.mr-site .atelier-image::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid var(--champagne);
+    z-index: 2;
+    pointer-events: none;
+}
+.mr-site .atelier-image::after {
+    content: 'Est. 1985';
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+    color: var(--champagne);
+    z-index: 3;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.mr-site .atelier-text h2 {
+    font-size: 2.8rem;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+}
+.mr-site .atelier-text .script-title {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 2rem;
+    display: block;
+}
+.mr-site .atelier-text p {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+}
+.mr-site .atelier-text .signature {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+    color: var(--gold-dark);
+    margin-top: 2rem;
+}
+
+/* ============================================
+   SERVICES — Editorial layout
+   ============================================ */
+.mr-site .services-intro {
+    text-align: center;
+}
+.mr-site .services-intro .section-title {
+    font-size: 3.5rem;
+}
+.mr-site .service-section {
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.1);
+}
+.mr-site .service-section:last-child {
+    border-bottom: none;
+}
+.mr-site .service-editorial {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 0 2rem;
+}
+.mr-site .service-section:nth-child(even) .service-editorial {
+    direction: rtl;
+}
+.mr-site .service-section:nth-child(even) .service-editorial > * {
+    direction: ltr;
+}
+.mr-site .service-image-wrap {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border: 1px solid var(--black);
+    box-shadow: var(--shadow-deep);
+}
+.mr-site .service-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    z-index: 2;
+    pointer-events: none;
+}
+.mr-site .service-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mr-site .service-image-wrap:hover img {
+    transform: scale(1.08);
+}
+.mr-site .service-image-wrap .number {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 5rem;
+    color: var(--champagne);
+    line-height: 1;
+    z-index: 3;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    opacity: 0.9;
+}
+.mr-site .service-image-wrap .category-label {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.8rem;
+    color: var(--champagne);
+    z-index: 3;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.mr-site .service-text .service-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+}
+.mr-site .service-text h3 {
+    font-size: 2.5rem;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+.mr-site .service-text .it-name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-dark);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+.mr-site .service-text .description {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    font-style: italic;
+}
+.mr-site .service-list {
+    list-style: none;
+    border-top: 1px solid rgba(26, 26, 26, 0.15);
+}
+.mr-site .service-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+    gap: 1rem;
+    transition: var(--transition);
+}
+.mr-site .service-list li:hover {
+    padding-left: 0.5rem;
+    background: rgba(232, 212, 160, 0.15);
+}
+.mr-site .service-list .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--black);
+    flex: 1;
+}
+.mr-site .service-list .it {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+}
+.mr-site .service-list .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold-dark);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================
+   BOOKING
+   ============================================ */
+.mr-site .booking-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 3rem;
+}
+.mr-site .booking-form {
+    background: var(--cream);
+    border: 1px solid var(--black);
+    padding: 3rem;
+    box-shadow: var(--shadow-soft);
+}
+.mr-site .form-section { margin-bottom: 2.5rem; }
+.mr-site .form-section:last-child { margin-bottom: 0; }
+.mr-site .form-section h4 {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+.mr-site .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.mr-site .form-field {
+    display: flex;
+    flex-direction: column;
+}
+.mr-site .form-field label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.mr-site .form-field input,
+.mr-site .form-field select,
+.mr-site .form-field textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(26, 26, 26, 0.2);
+    background: var(--beige-soft);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--black);
+    transition: var(--transition);
+    outline: none;
+}
+.mr-site .form-field input:focus,
+.mr-site .form-field select:focus,
+.mr-site .form-field textarea:focus {
+    border-color: var(--gold-dark);
+    background: var(--beige-soft);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+.mr-site .form-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.mr-site .time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.mr-site .time-slot {
+    padding: 0.75rem;
+    border: 1px solid rgba(26, 26, 26, 0.2);
+    background: var(--beige-soft);
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--black);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.mr-site .time-slot:hover {
+    border-color: var(--gold-dark);
+    background: var(--beige);
+}
+.mr-site .time-slot.selected {
+    background: var(--black);
+    color: var(--champagne);
+    border-color: var(--black);
+}
+.mr-site .time-slot.unavailable {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.mr-site .booking-summary {
+    background: var(--black);
+    color: var(--beige);
+    padding: 2.5rem;
+    position: sticky;
+    top: 100px;
+    box-shadow: var(--shadow-deep);
+    border: 1px solid var(--gold-dark);
+}
+.mr-site .booking-summary h3 {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+    color: var(--champagne);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.mr-site .summary-list {
+    list-style: none;
+    min-height: 120px;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(232, 212, 160, 0.25);
+    max-height: 280px;
+    overflow-y: auto;
+}
+.mr-site .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    color: var(--beige);
+    border-bottom: 1px dashed rgba(232, 212, 160, 0.15);
+    gap: 0.5rem;
+}
+.mr-site .summary-list li:last-child { border-bottom: none; }
+.mr-site .summary-list .empty {
+    text-align: center;
+    font-style: italic;
+    opacity: 0.5;
+    padding: 2rem 0;
+    display: block;
+    width: 100%;
+}
+.mr-site .summary-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+.mr-site .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+    border-top: 2px solid var(--champagne);
+}
+.mr-site .summary-total .label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--beige);
+}
+.mr-site .summary-total .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--champagne);
+    font-weight: 600;
+}
+.mr-site .appointment-details {
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid rgba(232, 212, 160, 0.15);
+    font-size: 0.9rem;
+    color: var(--beige);
+}
+.mr-site .appointment-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+}
+.mr-site .appointment-details .detail-label {
+    opacity: 0.6;
+    font-style: italic;
+}
+.mr-site .appointment-details .detail-value {
+    color: var(--champagne);
+    font-weight: 500;
+}
+.mr-site .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--champagne);
+    color: var(--black);
+    border: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+.mr-site .whatsapp-btn svg { width: 20px; height: 20px; }
+.mr-site .whatsapp-btn:hover {
+    background: var(--champagne-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(232, 212, 160, 0.3);
+}
+
+/* ============================================
+   TEAM — Horizontal line
+   ============================================ */
+.mr-site .artists-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.mr-site .artist-card {
+    text-align: center;
+    flex: 0 1 200px;
+    transition: var(--transition);
+}
+.mr-site .artist-card:hover {
+    transform: translateY(-8px);
+}
+.mr-site .cameo {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--black);
+    box-shadow:
+        0 0 0 1px var(--beige),
+        0 0 0 3px var(--gold-dark),
+        var(--shadow-deep);
+    transition: var(--transition);
+    background: var(--beige-deep);
+}
+.mr-site .cameo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(232, 212, 160, 0.5) 50%, transparent 60%);
+    background-size: 200% 200%;
+    background-position: 200% 200%;
+    transition: background-position 0.8s;
+    z-index: 2;
+    pointer-events: none;
+}
+.mr-site .artist-card:hover .cameo::before {
+    background-position: 0% 0%;
+}
+.mr-site .artist-card:hover .cameo {
+    box-shadow:
+        0 0 0 1px var(--beige),
+        0 0 0 3px var(--champagne),
+        0 15px 40px rgba(212, 175, 55, 0.3);
+}
+.mr-site .cameo img, .mr-site .cameo svg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+.mr-site .artist-card:hover .cameo img {
+    transform: scale(1.08);
+}
+.mr-site .artist-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--black);
+    margin-bottom: 0.25rem;
+}
+.mr-site .artist-role {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.3rem;
+    color: var(--gold-dark);
+    margin-bottom: 0.25rem;
+}
+.mr-site .artist-bio {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 180px;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+/* ============================================
+   GALLERY — Editorial movement
+   ============================================ */
+.mr-site .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 240px;
+    gap: 1rem;
+}
+.mr-site .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--black);
+    transition: var(--transition);
+}
+.mr-site .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.mr-site .gallery-item:nth-child(6) { grid-column: span 2; }
+.mr-site .gallery-item:nth-child(9) { grid-column: span 2; }
+.mr-site .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mr-site .gallery-item:hover img {
+    transform: scale(1.1);
+}
+.mr-site .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.5) 100%);
+    opacity: 0;
+    transition: var(--transition);
+}
+.mr-site .gallery-item:hover::after { opacity: 1; }
+.mr-site .gallery-item .gallery-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: var(--champagne);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.5rem;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--transition);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+.mr-site .gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.mr-site .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+.mr-site .note {
+    background: var(--cream);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    border: 1px solid var(--black);
+    transition: var(--transition);
+}
+.mr-site .note:nth-child(2) { transform: translateY(20px); }
+.mr-site .note:hover {
+    border-color: var(--gold-dark);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-gold);
+}
+.mr-site .note:nth-child(2):hover { transform: translateY(12px); }
+.mr-site .note::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold-dark);
+    line-height: 1;
+    opacity: 0.4;
+}
+.mr-site .note-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+}
+.mr-site .note-author {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+.mr-site .note-stars {
+    color: var(--gold-dark);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   VISIT US
+   ============================================ */
+.mr-site .visit {
+    background: var(--black);
+    color: var(--beige);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.mr-site .visit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='none' stroke='%23e8d4a0' stroke-width='0.4' opacity='0.15'><circle cx='200' cy='200' r='100'/><circle cx='200' cy='200' r='150'/><circle cx='200' cy='200' r='200'/><path d='M200,50 L200,350 M50,200 L350,200'/></g></svg>");
+    background-size: 400px;
+    opacity: 0.6;
+}
+.mr-site .visit .section-container { position: relative; z-index: 1; }
+.mr-site .visit .section-title { color: var(--beige); }
+.mr-site .visit .section-subtitle { color: rgba(247, 239, 220, 0.75); }
+.mr-site .visit .section-eyebrow { color: var(--champagne); }
+.mr-site .booking-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem 0;
+    padding: 2.5rem;
+    border: 1px solid rgba(232, 212, 160, 0.3);
+    background: rgba(10, 10, 10, 0.5);
+}
+.mr-site .info-item .label {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.8rem;
+    color: var(--champagne);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.mr-site .info-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--beige);
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+.mr-site .open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.8rem;
+    background: rgba(232, 212, 160, 0.08);
+    border: 1px solid var(--champagne);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--champagne);
+    margin-bottom: 2rem;
+}
+.mr-site .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #6fcf97;
+    box-shadow: 0 0 10px #6fcf97;
+    animation: mrPulse 2s infinite;
+}
+.mr-site .status-dot.closed {
+    background: var(--champagne);
+    box-shadow: 0 0 10px var(--champagne);
+    animation: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.mr-site footer {
+    background: var(--black-deep);
+    color: rgba(247, 239, 220, 0.6);
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid rgba(232, 212, 160, 0.2);
+    text-align: center;
+}
+.mr-site .footer-logo {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    color: var(--champagne);
+    margin-bottom: 0.5rem;
+}
+.mr-site .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--beige);
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+.mr-site .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+.mr-site .footer-social a {
+    width: 44px; height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--champagne);
+    border: 1px solid rgba(232, 212, 160, 0.3);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+.mr-site .footer-social a:hover {
+    background: var(--champagne);
+    color: var(--black);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(232, 212, 160, 0.3);
+}
+.mr-site .footer-social svg { width: 20px; height: 20px; }
+.mr-site .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(232, 212, 160, 0.15);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+.mr-site .footer-bottom span { color: var(--champagne); }
+
+/* ============================================
+   CONFIRMATION MODAL
+   ============================================ */
+.mr-site .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    animation: mrFadeIn 0.3s ease;
+}
+.mr-site .modal-overlay.active { display: flex; }
+.mr-site .modal {
+    background: var(--beige-soft);
+    border: 1px solid var(--gold-dark);
+    padding: 3rem;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    animation: mrFloatIn 0.5s ease;
+    text-align: center;
+}
+.mr-site .modal::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    pointer-events: none;
+}
+.mr-site .modal h3 {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+}
+.mr-site .modal p {
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+.mr-site .modal .check-icon {
+    width: 70px; height: 70px;
+    margin: 0 auto 1.5rem;
+    border: 2px solid var(--gold-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-dark);
+    font-size: 2rem;
+}
+.mr-site .modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+.mr-site .modal-close {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.mr-site .modal-close:hover { color: var(--black); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .mr-site .service-editorial { grid-template-columns: 1fr; gap: 3rem; }
+    .mr-site .service-section:nth-child(even) .service-editorial { direction: ltr; }
+    .mr-site .booking-layout { grid-template-columns: 1fr; }
+    .mr-site .booking-summary { position: static; }
+    .mr-site .atelier-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .mr-site .testimonials-grid { grid-template-columns: 1fr; }
+    .mr-site .note:nth-child(2) { transform: none; }
+    .mr-site .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .mr-site .gallery-item:nth-child(1),
+    .mr-site .gallery-item:nth-child(6),
+    .mr-site .gallery-item:nth-child(9) { grid-column: span 1; grid-row: span 1; }
+    .mr-site .framed-section .frame-container { padding: 3rem 1.5rem; }
+}
+@media (max-width: 768px) {
+    .mr-site nav ul:not(.nav-social) { display: none; }
+    .mr-site .nav-social { margin-left: auto; padding-left: 0; border: none; }
+    .mr-site .hero h1 { font-size: 4.5rem; }
+    .mr-site .hero { padding: 6rem 1rem 3rem; }
+    .mr-site section { padding: 5rem 1rem; }
+    .mr-site .framed-section { padding: 4rem 1rem; }
+    .mr-site .framed-section .frame-container { padding: 2.5rem 1rem; }
+    .mr-site .section-title { font-size: 2.2rem; }
+    .mr-site .booking-info { grid-template-columns: 1fr; }
+    .mr-site .booking-form { padding: 2rem 1.5rem; }
+    .mr-site .form-row { grid-template-columns: 1fr; }
+    .mr-site .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .mr-site .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 280px; }
+    .mr-site .artists-line { gap: 2rem 1rem; }
+    .mr-site .artist-card { flex: 0 1 140px; }
+    .mr-site .cameo { width: 130px; height: 130px; }
+    .mr-site .service-text h3 { font-size: 2rem; }
+    .mr-site .hero-frame { inset: 20px; }
+    .mr-site .corner-ornament { width: 50px; height: 50px; }
+}
+</style>
+
+<div class="mr-site" id="maison-rosavelle">
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav>
+    <div class="container">
+        <a href="#" class="logo">Maison <span>Rosavelle</span></a>
+        <ul>
+            <li><a href="#atelier"><span class="text-en">Atelier</span><span class="text-it">Atelier</span><span class="text-hy">Ատելիե</span><span class="text-ru">Ателье</span></a></li>
+            <li><a href="#services"><span class="text-en">Services</span><span class="text-it">Servizi</span><span class="text-hy">Ծառայություններ</span><span class="text-ru">Услуги</span></a></li>
+            <li><a href="#artists"><span class="text-en">Artists</span><span class="text-it">Artisti</span><span class="text-hy">Վարպետներ</span><span class="text-ru">Мастера</span></a></li>
+            <li><a href="#gallery"><span class="text-en">Gallery</span><span class="text-it">Galleria</span><span class="text-hy">Պատկերասրահ</span><span class="text-ru">Галерея</span></a></li>
+            <li><a href="#booking"><span class="text-en">Booking</span><span class="text-it">Prenotazioni</span><span class="text-hy">Ամրագրում</span><span class="text-ru">Запись</span></a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="https://wa.me/390212345678" target="_blank" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================
+     HERO — Cinematic Reveal
+     ============================================ -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-frame"></div>
+
+    <div class="hero-content">
+        <span class="eyebrow"><span class="text-en">Milano · Since 1985</span><span class="text-it">Milano · Dal 1985</span><span class="text-hy">Միլանո · 1985-ից</span><span class="text-ru">Милан · С 1985 года</span></span>
+        <h1>Maison<br><span class="accent">Rosavelle</span></h1>
+        <p class="tagline"><span class="text-en">A Hair &amp; Beauty Atelier</span><span class="text-it">Un Atelier di Capelli e Bellezza</span><span class="text-hy">Մազերի և գեղեցկության ատելիե</span><span class="text-ru">Ателье волос и красоты</span></p>
+        <p class="subtitle"><span class="text-en">Capelli · Make-up · Estetica · Benessere</span><span class="text-it">Capelli · Make-up · Estetica · Benessere</span><span class="text-hy">Մազեր · Դիմահարդարում · Էսթետիկա · Բարեկեցություն</span><span class="text-ru">Волосы · Макияж · Эстетика · Велнес</span></p>
+        <div class="hero-buttons">
+            <a href="#booking" class="btn btn-filled"><span class="text-en">Reserve Your Appointment</span><span class="text-it">Prenota il Tuo Appuntamento</span><span class="text-hy">Ամրագրեք ձեր այցը</span><span class="text-ru">Записаться на приём</span></a>
+            <a href="#services" class="hero-sublink"><span class="text-en">or explore our services &amp; tariff →</span><span class="text-it">o scopri i nostri servizi e tariffe →</span><span class="text-hy">կամ ուսումնասիրեք ծառայություններն ու գները →</span><span class="text-ru">или посмотрите услуги и цены →</span></a>
+        </div>
+    </div>
+
+    <div class="scroll-indicator"><span class="text-en">Scroll</span><span class="text-it">Scorri</span><span class="text-hy">Ոլորել</span><span class="text-ru">Листайте</span></div>
+</section>
+
+<!-- ============================================
+     THE ATELIER
+     ============================================ -->
+<div class="framed-section reveal" id="atelier">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="section-header">
+                    <span class="section-eyebrow">Benvenuti, cari</span>
+                    <h2 class="section-title"><span class="text-en">The Atelier</span><span class="text-it">L'Atelier</span><span class="text-hy">Ատելիեն</span><span class="text-ru">Ателье</span></h2>
+                    <div class="filigree">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20,5 Q30,15 20,20 Q10,15 20,5 M20,35 Q30,25 20,20 Q10,25 20,35 M5,20 Q15,10 20,20 Q15,30 5,20 M35,20 Q25,10 20,20 Q25,30 35,20"/>
+                            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="atelier-grid">
+                    <div class="atelier-image">
+                        <img src="sunriseforever-beauty-salon-4043096_1920.jpg" alt="Maison Rosavelle interior" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                    </div>
+                    <div class="atelier-text">
+                        <span class="script-title">Una piccola storia...</span>
+                        <h2><span class="text-en">Where beauty becomes <em>art</em>.</span><span class="text-it">Dove la bellezza diventa <em>arte</em>.</span><span class="text-hy">Որտեղ գեղեցկությունը դառնում է <em>արվեստ</em>։</span><span class="text-ru">Где красота становится <em>искусством</em>.</span></h2>
+                        <p><span class="text-en">Nestled in the heart of Milano, Maison Rosavelle has welcomed distinguished ladies and gentlemen for over four decades. Our atelier is a sanctuary — velvet chairs, gilded mirrors, and the soft scent of rosewater lingering in the air.</span><span class="text-it">Nel cuore di Milano, Maison Rosavelle accoglie da oltre quarant'anni dame e gentiluomini distinti. Il nostro atelier è un santuario — poltrone di velluto, specchi dorati e il profumo delicato dell'acqua di rose che aleggia nell'aria.</span><span class="text-hy">Միլանոյի սրտում թաքնված՝ Maison Rosavelle-ը ավելի քան չորս տասնամյակ դիմավորում է ընտիր տիկնանց և պարոնայց։ Մեր ատելիեն սրբավայր է՝ թավշյա բազկաթոռներ, ոսկեզօծ հայելիներ և վարդաջրի նուրբ բույր, որ համակում է օդը։</span><span class="text-ru">В самом сердце Милана Maison Rosavelle уже более четырёх десятилетий принимает именитых дам и господ. Наше ателье — это святилище: бархатные кресла, позолоченные зеркала и тонкий аромат розовой воды, витающий в воздухе.</span></p>
+                        <p><span class="text-en">Here, every treatment is a ritual. Every client, a muse. We believe beauty is not made in haste, but coaxed slowly — like a sonnet, like a symphony, like a perfectly tailored suit from the Quadrilatero della Moda.</span><span class="text-it">Qui ogni trattamento è un rituale. Ogni cliente, una musa. Crediamo che la bellezza non nasca dalla fretta, ma venga svelata lentamente — come un sonetto, come una sinfonia, come un abito su misura del Quadrilatero della Moda.</span><span class="text-hy">Այստեղ յուրաքանչյուր խնամք ծես է։ Յուրաքանչյուր հաճախորդ՝ մուսա։ Մենք հավատում ենք, որ գեղեցկությունը չի ստեղծվում շտապողությամբ, այլ բացահայտվում է դանդաղ՝ ինչպես սոնետ, ինչպես սիմֆոնիա, ինչպես Quadrilatero della Moda-ի կատարյալ կարված կոստյումը։</span><span class="text-ru">Здесь каждая процедура — ритуал. Каждый клиент — муза. Мы верим: красота не создаётся в спешке — её раскрывают медленно, как сонет, как симфонию, как безупречно сшитый костюм из Квадратеро делла Мода.</span></p>
+                        <p style="color: var(--gold-dark); font-style: italic; font-size: 1.2rem;"><span class="text-en">"One does not simply visit Maison Rosavelle. One <em>arrives</em>."</span><span class="text-it">"Non si visita semplicemente Maison Rosavelle. Si <em>arriva</em>."</span><span class="text-hy">"Maison Rosavelle պարզապես չեն այցելում։ Այստեղ <em>ժամանում են</em>։"</span><span class="text-ru">"В Maison Rosavelle не просто приходят — сюда <em>являются</em>."</span></p>
+                        <div class="signature">— Rosavelle, Fondatrice</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SERVICES
+     ============================================ -->
+<div class="framed-section reveal" id="services">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="services-intro">
+                    <span class="section-eyebrow">I nostri servizi</span>
+                    <h2 class="section-title"><span class="text-en">Services &amp; Tariff</span><span class="text-it">Servizi e Tariffe</span><span class="text-hy">Ծառայություններ և գներ</span><span class="text-ru">Услуги и цены</span></h2>
+                    <p class="section-subtitle"><span class="text-en">Six rituals of beauty — each one a small ceremony, performed with devotion.</span><span class="text-it">Sei rituali di bellezza — ognuno una piccola cerimonia, compiuta con devozione.</span><span class="text-hy">Գեղեցկության վեց ծես՝ յուրաքանչյուրը փոքրիկ արարողություն՝ կատարված նվիրումով։</span><span class="text-ru">Шесть ритуалов красоты — каждый маленькая церемония, совершаемая с любовью.</span></p>
+                    <div class="filigree">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20,5 Q30,15 20,20 Q10,15 20,5 M20,35 Q30,25 20,20 Q10,25 20,35"/>
+                            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 1. HAIR -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="lindsay-cash-Md_DhaFsnCQ-unsplash.jpg" alt="Hair services" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">01</span>
+                            <span class="category-label">Capelli</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter One</span><span class="text-it">— Capitolo Primo</span><span class="text-hy">— Գլուխ առաջին</span><span class="text-ru">— Глава первая</span></span>
+                            <h3><span class="text-en">Women's Hair</span><span class="text-it">Capelli Donna</span><span class="text-hy">Կանացի մազեր</span><span class="text-ru">Женские волосы</span></h3>
+                            <span class="it-name">Capelli Donna</span>
+                            <p class="description"><span class="text-en">From the first snip of the scissors to the final sweep of the brush, our hair rituals are performed with the patience of artisans and the eye of poets.</span><span class="text-it">Dal primo colpo di forbici all'ultima spazzolata, i nostri rituali per i capelli sono eseguiti con la pazienza degli artigiani e lo sguardo dei poeti.</span><span class="text-hy">Մկրատի առաջին կտրվածքից մինչև խոզանակի վերջին հպումը՝ մեր մազերի ծեսերը կատարվում են արհեստավորի համբերությամբ և բանաստեղծի հայացքով։</span><span class="text-ru">От первого движения ножниц до последнего взмаха щётки — наши ритуалы для волос выполняются с терпением ремесленников и взглядом поэтов.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Women's haircut <span class="it">— Taglio donna</span></span><span class="text-it">Taglio donna</span><span class="text-hy">Կանացի սանրվածք <span class="it">— Taglio donna</span></span><span class="text-ru">Женская стрижка <span class="it">— Taglio donna</span></span></span><span class="price">€35</span></li>
+                                <li><span class="name"><span class="text-en">Wash &amp; blow-dry <span class="it">— Shampoo e piega</span></span><span class="text-it">Shampoo e piega</span><span class="text-hy">Լվացում և չորացում <span class="it">— Shampoo e piega</span></span><span class="text-ru">Мытьё и укладка <span class="it">— Shampoo e piega</span></span></span><span class="price">€25</span></li>
+                                <li><span class="name"><span class="text-en">Curls / waves styling <span class="it">— Acconciatura onde</span></span><span class="text-it">Acconciatura onde</span><span class="text-hy">Գանգուրների / ալիքների ձևավորում <span class="it">— Acconciatura onde</span></span><span class="text-ru">Укладка локонов / волн <span class="it">— Acconciatura onde</span></span></span><span class="price">€40</span></li>
+                                <li><span class="name"><span class="text-en">Root coloring <span class="it">— Colore ricrescita</span></span><span class="text-it">Colore ricrescita</span><span class="text-hy">Արմատների ներկում <span class="it">— Colore ricrescita</span></span><span class="text-ru">Окрашивание корней <span class="it">— Colore ricrescita</span></span></span><span class="price">€40</span></li>
+                                <li><span class="name"><span class="text-en">Full hair coloring <span class="it">— Colore completo</span></span><span class="text-it">Colore completo</span><span class="text-hy">Մազերի ամբողջական ներկում <span class="it">— Colore completo</span></span><span class="text-ru">Полное окрашивание <span class="it">— Colore completo</span></span></span><span class="price">€65</span></li>
+                                <li><span class="name"><span class="text-en">Balayage <span class="it">— Balayage</span></span><span class="text-it">Balayage</span><span class="text-hy">Բալայաժ <span class="it">— Balayage</span></span><span class="text-ru">Балаяж <span class="it">— Balayage</span></span></span><span class="price">€120</span></li>
+                                <li><span class="name"><span class="text-en">Deep conditioning <span class="it">— Maschera ristrutturante</span></span><span class="text-it">Maschera ristrutturante</span><span class="text-hy">Խորը վերականգնող դիմակ <span class="it">— Maschera ristrutturante</span></span><span class="text-ru">Глубокое восстановление <span class="it">— Maschera ristrutturante</span></span></span><span class="price">€20</span></li>
+                                <li><span class="name"><span class="text-en">Bond repair <span class="it">— Trattamento ricostruzione</span></span><span class="text-it">Trattamento ricostruzione</span><span class="text-hy">Կառուցվածքի վերականգնում <span class="it">— Trattamento ricostruzione</span></span><span class="text-ru">Восстановление связей <span class="it">— Trattamento ricostruzione</span></span></span><span class="price">€40</span></li>
+                                <li><span class="name"><span class="text-en">Keratin smoothing <span class="it">— Cheratina</span></span><span class="text-it">Cheratina</span><span class="text-hy">Կերատինային հարթեցում <span class="it">— Cheratina</span></span><span class="text-ru">Кератиновое выпрямление <span class="it">— Cheratina</span></span></span><span class="price">€180</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. MAKEUP -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="pexels-gustavo-fring-7446911.jpg" alt="Makeup services" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">02</span>
+                            <span class="category-label">Make-up</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter Two</span><span class="text-it">— Capitolo Secondo</span><span class="text-hy">— Գլուխ երկրորդ</span><span class="text-ru">— Глава вторая</span></span>
+                            <h3><span class="text-en">Make-up</span><span class="text-it">Make-up</span><span class="text-hy">Դիմահարդարում</span><span class="text-ru">Макияж</span></h3>
+                            <span class="it-name">L'Arte del Trucco</span>
+                            <p class="description"><span class="text-en">A brush, a palette, and the quiet confidence of a woman about to step into her own story. Our artists paint with light, shadow, and a little bit of magic.</span><span class="text-it">Un pennello, una palette e la silenziosa sicurezza di una donna che sta per entrare nella propria storia. I nostri artisti dipingono con luce, ombra e un pizzico di magia.</span><span class="text-hy">Վրձին, ներկապնակ և կնոջ լուռ վստահություն, ով պատրաստվում է մտնել իր սեփական պատմության մեջ։ Մեր վարպետները նկարում են լույսով, ստվերով և մի պտղունց կախարդանքով։</span><span class="text-ru">Кисть, палетка и тихая уверенность женщины, готовой войти в свою собственную историю. Наши мастера пишут светом, тенью и каплей волшебства.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Day makeup <span class="it">— Trucco giorno</span></span><span class="text-it">Trucco giorno</span><span class="text-hy">Ցերեկային դիմահարդարում <span class="it">— Trucco giorno</span></span><span class="text-ru">Дневной макияж <span class="it">— Trucco giorno</span></span></span><span class="price">€40</span></li>
+                                <li><span class="name"><span class="text-en">Evening makeup <span class="it">— Trucco sera</span></span><span class="text-it">Trucco sera</span><span class="text-hy">Երեկոյան դիմահարդարում <span class="it">— Trucco sera</span></span><span class="text-ru">Вечерний макияж <span class="it">— Trucco sera</span></span></span><span class="price">€60</span></li>
+                                <li><span class="name"><span class="text-en">Bridal makeup <span class="it">— Trucco sposa</span></span><span class="text-it">Trucco sposa</span><span class="text-hy">Հարսանեկան դիմահարդարում <span class="it">— Trucco sposa</span></span><span class="text-ru">Свадебный макияж <span class="it">— Trucco sposa</span></span></span><span class="price">€180</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. NAILS -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="giorgio-trovato-gb6gtiTZKB8-unsplash.jpg" alt="Nail services" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">03</span>
+                            <span class="category-label">Unghie</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter Three</span><span class="text-it">— Capitolo Terzo</span><span class="text-hy">— Գլուխ երրորդ</span><span class="text-ru">— Глава третья</span></span>
+                            <h3><span class="text-en">Nails</span><span class="text-it">Unghie</span><span class="text-hy">Եղունգներ</span><span class="text-ru">Ногти</span></h3>
+                            <span class="it-name">Unghie</span>
+                            <p class="description"><span class="text-en">Tiny canvases, steady hands, and the most delicate finishes. Our nail artists treat each fingertip as a small work of art — because, in a way, it is.</span><span class="text-it">Piccole tele, mani ferme e finiture delicatissime. I nostri artisti delle unghie trattano ogni punta delle dita come una piccola opera d'arte — perché, in un certo senso, lo è.</span><span class="text-hy">Փոքրիկ կտավներ, հաստատուն ձեռքեր և նրբագույն ավարտներ։ Մեր եղունգների վարպետները յուրաքանչյուր մատի ծայրը վերածում են փոքրիկ արվեստի գործի, քանի որ, ինչ-որ իմաստով, այդպես է։</span><span class="text-ru">Крошечные холсты, твёрдые руки и тончайшие финиши. Наши nail-мастера относятся к каждому кончику пальца как к маленькому произведению искусства — потому что, в каком-то смысле, так и есть.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Classic manicure <span class="it">— Manicure classica</span></span><span class="text-it">Manicure classica</span><span class="text-hy">Դասական մանիկյուր <span class="it">— Manicure classica</span></span><span class="text-ru">Классический маникюр <span class="it">— Manicure classica</span></span></span><span class="price">€20</span></li>
+                                <li><span class="name"><span class="text-en">Semi-permanent manicure <span class="it">— Semipermanente</span></span><span class="text-it">Semipermanente</span><span class="text-hy">Կիսամշտական մանիկյուր <span class="it">— Semipermanente</span></span><span class="text-ru">Полуперманентный маникюр <span class="it">— Semipermanente</span></span></span><span class="price">€35</span></li>
+                                <li><span class="name"><span class="text-en">Gel nail extensions <span class="it">— Ricostruzione in gel</span></span><span class="text-it">Ricostruzione in gel</span><span class="text-hy">Գելային եղունգների երկարացում <span class="it">— Ricostruzione in gel</span></span><span class="text-ru">Наращивание ногтей гелем <span class="it">— Ricostruzione in gel</span></span></span><span class="price">€65</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. BROWS & LASHES -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="le-petit-Jp4POW00eE0-unsplash.jpg" alt="Brows and lashes" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">04</span>
+                            <span class="category-label">Sopracciglia</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter Four</span><span class="text-it">— Capitolo Quarto</span><span class="text-hy">— Գլուխ չորրորդ</span><span class="text-ru">— Глава четвёртая</span></span>
+                            <h3><span class="text-en">Eyebrows &amp; Eyelashes</span><span class="text-it">Sopracciglia e Ciglia</span><span class="text-hy">Հոնքեր և թարթիչներ</span><span class="text-ru">Брови и ресницы</span></h3>
+                            <span class="it-name">Sopracciglia e Ciglia</span>
+                            <p class="description"><span class="text-en">The frame of the face, the flutter of a glance — these small details speak volumes. We shape, lift, and define with the precision of a calligrapher.</span><span class="text-it">La cornice del viso, il battito di uno sguardo — questi piccoli dettagli dicono molto. Modelliamo, solleviamo e definiamo con la precisione di un calligrafo.</span><span class="text-hy">Դեմքի շրջանակը, հայացքի թրթիռը. այս փոքր մանրամասները շատ բան են ասում։ Մենք ձևավորում, բարձրացնում և ընդգծում ենք գեղագիրի ճշգրտությամբ։</span><span class="text-ru">Оправа лица, трепет взгляда — эти маленькие детали говорят о многом. Мы придаём форму, подкручиваем и подчёркиваем с точностью каллиграфа.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Eyebrow shaping <span class="it">— Forma sopracciglia</span></span><span class="text-it">Forma sopracciglia</span><span class="text-hy">Հոնքերի ձևավորում <span class="it">— Forma sopracciglia</span></span><span class="text-ru">Коррекция бровей <span class="it">— Forma sopracciglia</span></span></span><span class="price">€15</span></li>
+                                <li><span class="name"><span class="text-en">Brow lamination <span class="it">— Laminazione sopracciglia</span></span><span class="text-it">Laminazione sopracciglia</span><span class="text-hy">Հոնքերի լամինացում <span class="it">— Laminazione sopracciglia</span></span><span class="text-ru">Ламинирование бровей <span class="it">— Laminazione sopracciglia</span></span></span><span class="price">€50</span></li>
+                                <li><span class="name"><span class="text-en">Lash lift <span class="it">— Laminazione ciglia</span></span><span class="text-it">Laminazione ciglia</span><span class="text-hy">Թարթիչների լամինացում <span class="it">— Laminazione ciglia</span></span><span class="text-ru">Ламинирование ресниц <span class="it">— Laminazione ciglia</span></span></span><span class="price">€50</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. FACIAL SKINCARE -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="kimia-kazemi-RbIcMsh0NSk-unsplash.jpg" alt="Facial skincare" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">05</span>
+                            <span class="category-label">Viso</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter Five</span><span class="text-it">— Capitolo Quinto</span><span class="text-hy">— Գլուխ հինգերորդ</span><span class="text-ru">— Глава пятая</span></span>
+                            <h3><span class="text-en">Facial Skincare</span><span class="text-it">Trattamenti Viso</span><span class="text-hy">Դեմքի խնամք</span><span class="text-ru">Уход за лицом</span></h3>
+                            <span class="it-name">Trattamenti Viso</span>
+                            <p class="description"><span class="text-en">A ritual as old as the Renaissance itself — cleanse, nourish, restore. Our facials are whispered to turn back time by a decade. Perhaps two.</span><span class="text-it">Un rituale antico quanto il Rinascimento — detergere, nutrire, rigenerare. Si mormora che i nostri trattamenti viso riportino indietro il tempo di un decennio. Forse due.</span><span class="text-hy">Վերածննդի պես հին ծես՝ մաքրել, սնուցել, վերականգնել։ Շշուկով ասում են, որ մեր դեմքի խնամքը ժամանակը հետ է տանում մեկ տասնամյակով։ Գուցե երկու։</span><span class="text-ru">Ритуал, древний как само Возрождение — очистить, напитать, восстановить. Шепчутся, что наши уходы за лицом возвращают время на десятилетие назад. А может, на два.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Deep facial cleansing <span class="it">— Pulizia viso profonda</span></span><span class="text-it">Pulizia viso profonda</span><span class="text-hy">Դեմքի խորը մաքրում <span class="it">— Pulizia viso profonda</span></span><span class="text-ru">Глубокая чистка лица <span class="it">— Pulizia viso profonda</span></span></span><span class="price">€55</span></li>
+                                <li><span class="name"><span class="text-en">Hydrating facial <span class="it">— Trattamento idratante</span></span><span class="text-it">Trattamento idratante</span><span class="text-hy">Խոնավեցնող խնամք <span class="it">— Trattamento idratante</span></span><span class="text-ru">Увлажняющий уход <span class="it">— Trattamento idratante</span></span></span><span class="price">€60</span></li>
+                                <li><span class="name"><span class="text-en">Anti-aging facial <span class="it">— Trattamento anti-età</span></span><span class="text-it">Trattamento anti-età</span><span class="text-hy">Հակատարիքային խնամք <span class="it">— Trattamento anti-età</span></span><span class="text-ru">Антивозрастной уход <span class="it">— Trattamento anti-età</span></span></span><span class="price">€85</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. MASSAGE & BODY -->
+                <div class="service-section">
+                    <div class="service-editorial">
+                        <div class="service-image-wrap">
+                            <img src="engin-akyurt-SMwCQZWayj0-unsplash.jpg" alt="Massage and body" onerror="this.style.background='linear-gradient(135deg,#e8d9b4,#d4af37)'">
+                            <span class="number">06</span>
+                            <span class="category-label">Corpo</span>
+                        </div>
+                        <div class="service-text">
+                            <span class="service-eyebrow"><span class="text-en">— Chapter Six</span><span class="text-it">— Capitolo Sesto</span><span class="text-hy">— Գլուխ վեցերորդ</span><span class="text-ru">— Глава шестая</span></span>
+                            <h3><span class="text-en">Massage &amp; Body</span><span class="text-it">Massaggi e Corpo</span><span class="text-hy">Մերսում և մարմին</span><span class="text-ru">Массаж и тело</span></h3>
+                            <span class="it-name">Massaggi e Corpo</span>
+                            <p class="description"><span class="text-en">The body remembers. Let our therapists release what the day has stored — tension, fatigue, the quiet weight of being. You will leave lighter.</span><span class="text-it">Il corpo ricorda. Lasciate che i nostri terapisti sciolgano ciò che la giornata ha accumulato — tensione, stanchezza, il peso silenzioso dell'esistere. Uscirete più leggeri.</span><span class="text-hy">Մարմինը հիշում է։ Թող մեր թերապևտները ազատեն այն, ինչ կուտակել է օրը՝ լարվածություն, հոգնածություն, գոյության լուռ ծանրությունը։ Դուք կհեռանաք ավելի թեթև։</span><span class="text-ru">Тело помнит. Позвольте нашим терапевтам освободить то, что накопил день — напряжение, усталость, тихую тяжесть бытия. Вы уйдёте легче.</span></p>
+                            <ul class="service-list">
+                                <li><span class="name"><span class="text-en">Relaxation massage, 30 min <span class="it">— Massaggio rilassante</span></span><span class="text-it">Massaggio rilassante, 30 min</span><span class="text-hy">Ռելաքս մերսում, 30 րոպե <span class="it">— Massaggio rilassante</span></span><span class="text-ru">Расслабляющий массаж, 30 мин <span class="it">— Massaggio rilassante</span></span></span><span class="price">€40</span></li>
+                                <li><span class="name"><span class="text-en">Full-body massage, 60 min <span class="it">— Massaggio completo</span></span><span class="text-it">Massaggio completo, 60 min</span><span class="text-hy">Ամբողջ մարմնի մերսում, 60 րոպե <span class="it">— Massaggio completo</span></span><span class="text-ru">Массаж всего тела, 60 мин <span class="it">— Massaggio completo</span></span></span><span class="price">€70</span></li>
+                                <li><span class="name"><span class="text-en">Body scrub <span class="it">— Scrub corpo</span></span><span class="text-it">Scrub corpo</span><span class="text-hy">Մարմնի սքраб <span class="it">— Scrub corpo</span></span><span class="text-ru">Скраб для тела <span class="it">— Scrub corpo</span></span></span><span class="price">€45</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     MEET THE ARTISTS
+     ============================================ -->
+<div class="framed-section reveal" id="artists">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="section-header">
+                    <span class="section-eyebrow">I nostri artisti</span>
+                    <h2 class="section-title"><span class="text-en">Meet the Artists</span><span class="text-it">Incontra gli Artisti</span><span class="text-hy">Ծանոթացեք վարպետների հետ</span><span class="text-ru">Наши мастера</span></h2>
+                    <p class="section-subtitle"><span class="text-en">Each hand in our atelier has been trained in the old ways — with patience, precision, and a great deal of love.</span><span class="text-it">Ogni mano nel nostro atelier è stata formata alla vecchia maniera — con pazienza, precisione e molto amore.</span><span class="text-hy">Մեր ատելիեի յուրաքանչյուր ձեռք վարժված է հին դպրոցով՝ համբերությամբ, ճշգրտությամբ և մեծ սիրով։</span><span class="text-ru">Каждая рука в нашем ателье обучена по старинке — с терпением, точностью и большой любовью.</span></p>
+                    <div class="filigree">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20,5 Q30,15 20,20 Q10,15 20,5 M20,35 Q30,25 20,20 Q10,25 20,35"/>
+                            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="artists-line">
+                    <div class="artist-card">
+                        <div class="cameo">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs><radialGradient id="g1" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5e8c4"/><stop offset="100%" stop-color="#b8924a"/></radialGradient></defs>
+                                <rect width="200" height="200" fill="url(#g1)"/>
+                                <ellipse cx="100" cy="75" rx="28" ry="32" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M60,180 Q60,120 100,115 Q140,120 140,180 Z" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M72,60 Q100,30 128,60 Q130,75 125,85 Q100,70 75,85 Q70,75 72,60 Z" fill="#8a8a8a"/>
+                                <text x="100" y="195" text-anchor="middle" font-family="Pinyon Script, serif" font-size="14" fill="#f5e8c4" opacity="0.6">R</text>
+                            </svg>
+                        </div>
+                        <h3 class="artist-name">Rosavelle</h3>
+                        <p class="artist-role">Fondatrice</p>
+                        <p class="artist-bio"><span class="text-en">Forty years of mastery in the art of beauty.</span><span class="text-it">Quarant'anni di maestria nell'arte della bellezza.</span><span class="text-hy">Քառասուն տարվա վարպետություն գեղեցկության արվեստում։</span><span class="text-ru">Сорок лет мастерства в искусстве красоты.</span></p>
+                    </div>
+
+                    <div class="artist-card">
+                        <div class="cameo">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs><radialGradient id="g2" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5e8c4"/><stop offset="100%" stop-color="#b8924a"/></radialGradient></defs>
+                                <rect width="200" height="200" fill="url(#g2)"/>
+                                <ellipse cx="100" cy="75" rx="28" ry="32" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M60,180 Q60,120 100,115 Q140,120 140,180 Z" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M68,65 Q80,40 100,38 Q120,40 132,65 Q135,95 125,110 Q100,95 75,110 Q65,95 68,65 Z" fill="#8b4513"/>
+                                <text x="100" y="195" text-anchor="middle" font-family="Pinyon Script, serif" font-size="14" fill="#f5e8c4" opacity="0.6">C</text>
+                            </svg>
+                        </div>
+                        <h3 class="artist-name">Celeste</h3>
+                        <p class="artist-role">Master Colorist</p>
+                        <p class="artist-bio"><span class="text-en">A painter who found her canvas in hair.</span><span class="text-it">Una pittrice che ha trovato la sua tela nei capelli.</span><span class="text-hy">Նկարչուհի, ով իր կտավը գտավ մազերի մեջ։</span><span class="text-ru">Художница, нашедшая свой холст в волосах.</span></p>
+                    </div>
+
+                    <div class="artist-card">
+                        <div class="cameo">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs><radialGradient id="g3" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5e8c4"/><stop offset="100%" stop-color="#b8924a"/></radialGradient></defs>
+                                <rect width="200" height="200" fill="url(#g3)"/>
+                                <ellipse cx="100" cy="75" rx="28" ry="32" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M60,180 Q60,120 100,115 Q140,120 140,180 Z" fill="#faf6ec" opacity="0.95"/>
+                                <path d="M70,55 Q100,35 130,55 Q132,70 128,80 Q100,65 72,80 Q68,70 70,55 Z" fill="#e8c978"/>
+                                <text x="100" y="195" text-anchor="middle" font-family="Pinyon Script, serif" font-size="14" fill="#f5e8c4" opacity="0.6">I</text>
+                            </svg>
+                        </div>
+                        <h3 class="artist-name">Isolde</h3>
+                        <p class="artist-role">Estetista</p>
+                        <p class="artist-bio"><span class="text-en">Her facials are whispered to turn back time.</span><span class="text-it">Si mormora che i suoi trattamenti viso fermino il tempo.</span><span class="text-hy">Շշուկով ասում են, որ նրա դեմքի խնամքը հետ է տանում ժամանակը։</span><span class="text-ru">Шепчутся, что её уходы за лицом возвращают время вспять.</span></p>
+                    </div>
+
+                    <div class="artist-card">
+                        <div class="cameo">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs><radialGradient id="g4" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5e8c4"/><stop offset="100%" stop-color="#b8924a"/></radialGradient></defs>
+                                <rect width="200" height="200" fill="url(#g4)"/>
+                                <ellipse cx="100" cy="75" rx="28" ry="32" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M60,180 Q60,120 100,115 Q140,120 140,180 Z" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M70,60 Q85,40 100,38 Q115,40 130,60 Q132,85 128,100 Q100,85 72,100 Q68,85 70,60 Z" fill="#2a1810"/>
+                                <text x="100" y="195" text-anchor="middle" font-family="Pinyon Script, serif" font-size="14" fill="#f5e8c4" opacity="0.6">V</text>
+                            </svg>
+                        </div>
+                        <h3 class="artist-name">Vivienne</h3>
+                        <p class="artist-role">Make-up Artist</p>
+                        <p class="artist-bio"><span class="text-en">Sculpts faces like a Renaissance master.</span><span class="text-it">Scolpisce i volti come un maestro del Rinascimento.</span><span class="text-hy">Քանդակում է դեմքեր Վերածննդի վարպետի պես։</span><span class="text-ru">Скульптурирует лица, как мастер Возрождения.</span></p>
+                    </div>
+
+                    <div class="artist-card">
+                        <div class="cameo">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs><radialGradient id="g5" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5e8c4"/><stop offset="100%" stop-color="#b8924a"/></radialGradient></defs>
+                                <rect width="200" height="200" fill="url(#g5)"/>
+                                <ellipse cx="100" cy="75" rx="28" ry="32" fill="#1c1c1c" opacity="0.85"/>
+                                <path d="M60,180 Q60,120 100,115 Q140,120 140,180 Z" fill="#faf6ec" opacity="0.95"/>
+                                <path d="M72,50 Q100,35 128,50 Q130,70 125,85 Q100,70 75,85 Q70,70 72,50 Z" fill="#d4a5a5"/>
+                                <text x="100" y="195" text-anchor="middle" font-family="Pinyon Script, serif" font-size="14" fill="#f5e8c4" opacity="0.6">G</text>
+                            </svg>
+                        </div>
+                        <h3 class="artist-name">Giulia</h3>
+                        <p class="artist-role">Nail Artist</p>
+                        <p class="artist-bio"><span class="text-en">Tiny brushes, steady hands, pure elegance.</span><span class="text-it">Pennelli minuscoli, mani ferme, pura eleganza.</span><span class="text-hy">Փոքրիկ վրձիններ, հաստատուն ձեռքեր, մաքուր նրբագեղություն։</span><span class="text-ru">Крошечные кисти, твёрдые руки, чистая элегантность.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     GALLERY
+     ============================================ -->
+<div class="framed-section reveal" id="gallery">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="section-header">
+                    <span class="section-eyebrow">La galleria</span>
+                    <h2 class="section-title"><span class="text-en">Moments of Beauty</span><span class="text-it">Momenti di Bellezza</span><span class="text-hy">Գեղեցկության պահեր</span><span class="text-ru">Мгновения красоты</span></h2>
+                    <p class="section-subtitle"><span class="text-en">A glimpse into the world of Maison Rosavelle — where every visit is a small celebration.</span><span class="text-it">Uno sguardo nel mondo di Maison Rosavelle — dove ogni visita è una piccola celebrazione.</span><span class="text-hy">Մի հայացք Maison Rosavelle-ի աշխարհ, որտեղ յուրաքանչյուր այց փոքրիկ տոն է։</span><span class="text-ru">Взгляд в мир Maison Rosavelle — где каждый визит маленький праздник.</span></p>
+                    <div class="filigree">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20,5 Q30,15 20,20 Q10,15 20,5 M20,35 Q30,25 20,20 Q10,25 20,35"/>
+                            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="sunriseforever-beauty-salon-4043096_1920.jpg" alt="Beauty salon" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">L'Atelier</span></div>
+                    <div class="gallery-item"><img src="le-petit-Jp4POW00eE0-unsplash.jpg" alt="Beauty" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Bellezza</span></div>
+                    <div class="gallery-item"><img src="pexels-cottonbro-3993444.jpg" alt="Treatment" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Trattamento</span></div>
+                    <div class="gallery-item"><img src="farhad-ibrahimzade-V2HDOQTJh3o-unsplash.jpg" alt="Makeup" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Trucco</span></div>
+                    <div class="gallery-item"><img src="pexels-rebornfilmes-29648642.jpg" alt="Hair" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Capelli</span></div>
+                    <div class="gallery-item"><img src="pexels-gustavo-fring-7446911.jpg" alt="Salon" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Dettagli</span></div>
+                    <div class="gallery-item"><img src="pexels-gustavo-fring-7446920.jpg" alt="Beauty" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Eleganza</span></div>
+                    <div class="gallery-item"><img src="pexels-loullon-ph-2152995465-32713264.jpg" alt="Interior" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Interiors</span></div>
+                    <div class="gallery-item"><img src="ionela-mat-lps3FolQ6Ro-unsplash.jpg" alt="Nails" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Unghie</span></div>
+                    <div class="gallery-item"><img src="giorgio-trovato-gb6gtiTZKB8-unsplash.jpg" alt="Salon" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Atmosfera</span></div>
+                    <div class="gallery-item"><img src="vutuan09hp-wedding-6539887_1920.jpg" alt="Bridal" onerror="this.style.background='#e8d9b4'"><span class="gallery-caption">Sposa</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     TESTIMONIALS
+     ============================================ -->
+<div class="framed-section reveal">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="section-header">
+                    <span class="section-eyebrow">Parole gentili</span>
+                    <h2 class="section-title"><span class="text-en">Letters from our Ladies</span><span class="text-it">Lettere delle nostre Signore</span><span class="text-hy">Նամակներ մեր տիկնանցից</span><span class="text-ru">Письма наших дам</span></h2>
+                    <div class="filigree">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20,5 Q30,15 20,20 Q10,15 20,5 M20,35 Q30,25 20,20 Q10,25 20,35"/>
+                            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="note">
+                        <div class="note-stars">★★★★★</div>
+                        <p class="note-text"><span class="text-en">I arrived a frazzled thing and left feeling like the heroine of my own novel. Celeste's balayage is nothing short of sorcery.</span><span class="text-it">Sono arrivata uno straccio e sono uscita sentendomi l'eroina del mio romanzo. Il balayage di Celeste è pura stregoneria.</span><span class="text-hy">Ես եկա հոգնած ու խճճված, իսկ հեռացա՝ ինձ զգալով իմ սեփական վեպի հերոսուհին։ Սելեստի բալայաժը պարզապես կախարդանք է։</span><span class="text-ru">Я пришла измотанной и ушла, чувствуя себя героиней собственного романа. Балаяж Селесты — настоящее волшебство.</span></p>
+                        <p class="note-author">— Lady Henrietta W.</p>
+                    </div>
+                    <div class="note">
+                        <div class="note-stars">★★★★★</div>
+                        <p class="note-text"><span class="text-en">The anti-aging facial was a dream. I fell asleep, woke up glowing, and was offered prosecco. Eleven out of ten, darling.</span><span class="text-it">Il trattamento anti-età è stato un sogno. Mi sono addormentata, mi sono svegliata luminosa e mi hanno offerto del prosecco. Undici su dieci, tesoro.</span><span class="text-hy">Հակատարիքային խնամքը երազ էր։ Քնեցի, արթնացա փայլուն մաշկով, և ինձ առաջարկեցին պրոսեկո։ Տասնմեկը տասից, սիրելիս։</span><span class="text-ru">Антивозрастной уход был мечтой. Я уснула, проснулась сияющей, и мне предложили просекко. Одиннадцать из десяти, дорогая.</span></p>
+                        <p class="note-author">— Miss Amélie R.</p>
+                    </div>
+                    <div class="note">
+                        <div class="note-stars">★★★★★</div>
+                        <p class="note-text"><span class="text-en">Maison Rosavelle is not a salon — it is a sanctuary. Rosavelle herself styled my wedding hair. I wept. Beautifully.</span><span class="text-it">Maison Rosavelle non è un salone — è un santuario. Rosavelle in persona ha acconciato i miei capelli da sposa. Ho pianto. Di bellezza.</span><span class="text-hy">Maison Rosavelle-ը սրահ չէ, այլ սրբավայր։ Հենց Ռոզավելն էր ձևավորել իմ հարսանեկան սանրվածքը։ Ես լացեցի։ Հիասքանչ։</span><span class="text-ru">Maison Rosavelle — не салон, а святилище. Сама Розавель сделала мою свадебную причёску. Я плакала. От красоты.</span></p>
+                        <p class="note-author">— Mrs. Charlotte D.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     BOOKING
+     ============================================ -->
+<div class="framed-section reveal" id="booking">
+    <div class="frame-container">
+        <div class="frame-corners">
+            <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+            <span class="corner-ornament bottom-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
+
+            <div class="section-container" style="padding: 0;">
+                <div class="section-header">
+                    <span class="section-eyebrow">Appuntamento</span>
+                    <h2 class="section-title"><span class="text-en">Reserve Your Appointment</span><span class="text-it">Prenota il Tuo Appuntamento</span><span class="text-hy">Ամրագրեք ձեր այցը</span><span class="text-ru">Запись на приём</span></h2>
+                    <p class="section-subtitle"><span class="text-en">Select your services, choose a moment, and leave the rest to us. We shall prepare everything with care.</span><span class="text-it">Seleziona i tuoi servizi, scegli un momento e lascia il resto a noi. Prepareremo tutto con cura.</span><span class="text-hy">Ընտրեք ծառայությունները, ընտրեք պահը, իսկ մնացածը թողեք մեզ։ Մենք ամեն ինչ կպատրաստենք հոգատարությամբ։</span><span class="text-ru">Выберите услуги, выберите время, а остальное доверьте нам. Мы подготовим всё с заботой.</span></p>
+                </div>
+
+                <div class="booking-layout">
+                    <div class="booking-form">
+                        <div class="form-section">
+                            <h4><span class="text-en">Your Details</span><span class="text-it">I Tuoi Dati</span><span class="text-hy">Ձեր տվյալները</span><span class="text-ru">Ваши данные</span></h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="clientName"><span class="text-en">Name</span><span class="text-it">Nome</span><span class="text-hy">Անուն</span><span class="text-ru">Имя</span></label>
+                                    <input type="text" id="clientName" placeholder="Your full name">
+                                </div>
+                                <div class="form-field">
+                                    <label for="clientPhone"><span class="text-en">Phone</span><span class="text-it">Telefono</span><span class="text-hy">Հեռախոս</span><span class="text-ru">Телефон</span></label>
+                                    <input type="tel" id="clientPhone" placeholder="+39 ...">
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="clientEmail"><span class="text-en">Email</span><span class="text-it">Email</span><span class="text-hy">Էլ. փոստ</span><span class="text-ru">Эл. почта</span></label>
+                                <input type="email" id="clientEmail" placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><span class="text-en">Preferred Date</span><span class="text-it">Data Preferita</span><span class="text-hy">Նախընտրելի ամսաթիվ</span><span class="text-ru">Желаемая дата</span></h4>
+                            <div class="form-field">
+                                <input type="date" id="appointmentDate">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><span class="text-en">Preferred Time</span><span class="text-it">Orario Preferito</span><span class="text-hy">Նախընտրելի ժամ</span><span class="text-ru">Желаемое время</span></h4>
+                            <div class="time-slots" id="timeSlots">
+                                <div class="time-slot" data-time="10:00">10:00</div>
+                                <div class="time-slot" data-time="11:00">11:00</div>
+                                <div class="time-slot" data-time="12:00">12:00</div>
+                                <div class="time-slot unavailable" data-time="13:00">13:00</div>
+                                <div class="time-slot" data-time="14:00">14:00</div>
+                                <div class="time-slot" data-time="15:00">15:00</div>
+                                <div class="time-slot unavailable" data-time="16:00">16:00</div>
+                                <div class="time-slot" data-time="17:00">17:00</div>
+                                <div class="time-slot" data-time="18:00">18:00</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><span class="text-en">Special Requests</span><span class="text-it">Richieste Speciali</span><span class="text-hy">Հատուկ ցանկություններ</span><span class="text-ru">Особые пожелания</span></h4>
+                            <div class="form-field">
+                                <textarea id="clientNotes" placeholder="Any preferences, allergies, or notes for our artists..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-summary">
+                        <h3>La Vostra Selezione</h3>
+                        <ul class="summary-list" id="summaryList">
+                            <li class="empty"><span class="text-en">No services selected yet, cara...</span><span class="text-it">Nessun servizio selezionato, cara...</span><span class="text-hy">Դեռ ծառայություն ընտրված չէ, սիրելիս...</span><span class="text-ru">Пока не выбрано ни одной услуги, дорогая...</span></li>
+                        </ul>
+                        <div class="summary-meta">
+                            <span><span class="text-en">Duration:</span><span class="text-it">Durata:</span><span class="text-hy">Տևողություն:</span><span class="text-ru">Длительность:</span> <strong id="totalDuration">0 min</strong></span>
+                            <span><span class="text-en">Services:</span><span class="text-it">Servizi:</span><span class="text-hy">Ծառայություններ:</span><span class="text-ru">Услуги:</span> <strong id="serviceCount">0</strong></span>
+                        </div>
+
+                        <div class="appointment-details" id="appointmentDetails" style="display: none;">
+                            <div class="detail-row">
+                                <span class="detail-label"><span class="text-en">Date</span><span class="text-it">Data</span><span class="text-hy">Ամսաթիվ</span><span class="text-ru">Дата</span></span>
+                                <span class="detail-value" id="summaryDate">—</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><span class="text-en">Time</span><span class="text-it">Ora</span><span class="text-hy">Ժամ</span><span class="text-ru">Время</span></span>
+                                <span class="detail-value" id="summaryTime">—</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><span class="text-en">Guest</span><span class="text-it">Ospite</span><span class="text-hy">Հյուր</span><span class="text-ru">Гость</span></span>
+                                <span class="detail-value" id="summaryName">—</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-total">
+                            <span class="label"><span class="text-en">Total</span><span class="text-it">Totale</span><span class="text-hy">Ընդամենը</span><span class="text-ru">Итого</span></span>
+                            <span class="amount">€<span id="totalPrice">0</span></span>
+                        </div>
+
+                        <a href="#" class="whatsapp-btn" id="whatsappBtn" onclick="confirmBooking(event)">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span class="text-en">Confirm &amp; Reserve</span><span class="text-it">Conferma e Prenota</span><span class="text-hy">Հաստատել և ամրագրել</span><span class="text-ru">Подтвердить и записаться</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     VISIT US
+     ============================================ -->
+<section class="visit reveal">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-eyebrow">Venite a trovarci</span>
+            <h2 class="section-title"><span class="text-en">Visit the Maison</span><span class="text-it">Visita la Maison</span><span class="text-hy">Այցելեք Maison</span><span class="text-ru">Посетите Maison</span></h2>
+            <p class="section-subtitle"><span class="text-en">We keep a small book. Appointments are cherished — and kindly requested in advance.</span><span class="text-it">Teniamo un piccolo registro. Gli appuntamenti sono preziosi — e gentilmente richiesti in anticipo.</span><span class="text-hy">Մենք փոքրիկ գիրք ենք պահում։ Ամրագրումները թանկ են մեզ համար և խնդրում ենք կատարել նախապես։</span><span class="text-ru">Мы ведём небольшую книгу. Записи для нас драгоценны — просим бронировать заранее.</span></p>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="open-status" id="openStatus">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking hours...</span>
+            </div>
+        </div>
+
+        <div class="booking-info">
+            <div class="info-item">
+                <span class="label"><span class="text-en">Hours</span><span class="text-it">Orari</span><span class="text-hy">Ժամեր</span><span class="text-ru">Часы</span></span>
+                <span class="value"><span class="text-en">Tue — Sat<br>10:00 — 19:00</span><span class="text-it">Mar — Sab<br>10:00 — 19:00</span><span class="text-hy">Երք — Շաբ<br>10:00 — 19:00</span><span class="text-ru">Вт — Сб<br>10:00 — 19:00</span></span>
+            </div>
+            <div class="info-item">
+                <span class="label"><span class="text-en">Address</span><span class="text-it">Indirizzo</span><span class="text-hy">Հասցե</span><span class="text-ru">Адрес</span></span>
+                <span class="value"><span class="text-en">Via Montenapoleone 12<br>20121 Milano, Italia</span><span class="text-it">Via Montenapoleone 12<br>20121 Milano, Italia</span><span class="text-hy">Via Montenapoleone 12<br>20121 Միլանո, Իտալիա</span><span class="text-ru">Via Montenapoleone 12<br>20121 Милан, Италия</span></span>
+            </div>
+            <div class="info-item">
+                <span class="label"><span class="text-en">Contact</span><span class="text-it">Contatti</span><span class="text-hy">Կապ</span><span class="text-ru">Контакты</span></span>
+                <span class="value">+39 02 1234 5678<br>casa@maisonrosavelle.it</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+    <div class="footer-logo">Maison Rosavelle</div>
+    <p class="footer-tagline">"La bellezza è un rituale, mai una fretta."</p>
+
+    <div class="footer-social">
+        <a href="https://wa.me/390212345678" target="_blank" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© MMXXVI · <span>Maison Rosavelle</span> · Via Montenapoleone 12, Milano · <span class="text-en">All rights reserved</span><span class="text-it">Tutti i diritti riservati</span><span class="text-hy">Բոլոր իրավունքները պաշտպանված են</span><span class="text-ru">Все права защищены</span></p>
+    </div>
+</footer>
+
+<!-- ============================================
+     CONFIRMATION MODAL
+     ============================================ -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="check-icon">✓</div>
+        <h3>Perfetto, cara</h3>
+        <p><span class="text-en">Your selection is ready. We shall send it to our concierge via WhatsApp to confirm your appointment.</span><span class="text-it">La tua selezione è pronta. La invieremo al nostro concierge via WhatsApp per confermare l'appuntamento.</span><span class="text-hy">Ձեր ընտրությունը պատրաստ է։ Մենք այն կուղարկենք մեր կոնսիերժին WhatsApp-ով՝ ձեր այցը հաստատելու համար։</span><span class="text-ru">Ваш выбор готов. Мы отправим его нашему консьержу в WhatsApp, чтобы подтвердить запись.</span></p>
+        <div class="modal-buttons">
+            <button class="btn" onclick="closeModal()"><span class="text-en">Edit</span><span class="text-it">Modifica</span><span class="text-hy">Խմբագրել</span><span class="text-ru">Изменить</span></button>
+            <button class="btn btn-dark" onclick="sendWhatsApp()"><span class="text-en">Send to WhatsApp</span><span class="text-it">Invia su WhatsApp</span><span class="text-hy">Ուղարկել WhatsApp-ով</span><span class="text-ru">Отправить в WhatsApp</span></button>
+        </div>
+    </div>
+</div>
+
+</div><!-- /.mr-site -->
+
+<script>
+(function () {
+    'use strict';
+
+    /* ============================================
+       LANGUAGE HELPERS (safe — reads html[lang])
+       ============================================ */
+    var LANGS = ['en', 'it', 'hy', 'ru'];
+    function getLang() {
+        var l = (document.documentElement.lang || 'en').toLowerCase();
+        for (var i = 0; i < LANGS.length; i++) {
+            if (l.indexOf(LANGS[i]) === 0) return LANGS[i];
+        }
+        return 'en';
+    }
+
+    var I18N = {
+        en: {
+            min: 'min', empty: 'No services selected yet, cara...',
+            alertService: 'Please select at least one service, cara.',
+            alertName: 'Please enter your name, cara.',
+            checking: 'Checking hours...', open: 'Siamo aperti — come in, darling',
+            closed: 'Chiuso — we shall welcome you Tuesday', flexible: 'Flexible',
+            waGreeting: 'Buongiorno Maison Rosavelle ✨', waIntro: 'I would like to reserve an appointment:',
+            waServices: 'Services', waTotal: 'Total', waDuration: 'Duration', waGuest: 'Guest',
+            waPhone: 'Phone', waDate: 'Preferred date', waTime: 'Preferred time', waNotes: 'Notes',
+            waThanks: 'Grazie mille!', locale: 'en-GB',
+            phName: 'Your full name', phNotes: 'Any preferences, allergies, or notes for our artists...'
+        },
+        it: {
+            min: 'min', empty: 'Nessun servizio selezionato, cara...',
+            alertService: 'Seleziona almeno un servizio, cara.',
+            alertName: 'Inserisci il tuo nome, cara.',
+            checking: 'Verifico gli orari...', open: 'Siamo aperti — entrate, tesoro',
+            closed: 'Chiuso — vi accoglieremo martedì', flexible: 'Flessibile',
+            waGreeting: 'Buongiorno Maison Rosavelle ✨', waIntro: 'Vorrei prenotare un appuntamento:',
+            waServices: 'Servizi', waTotal: 'Totale', waDuration: 'Durata', waGuest: 'Ospite',
+            waPhone: 'Telefono', waDate: 'Data preferita', waTime: 'Orario preferito', waNotes: 'Note',
+            waThanks: 'Grazie mille!', locale: 'it-IT',
+            phName: 'Il tuo nome completo', phNotes: 'Preferenze, allergie o note per i nostri artisti...'
+        },
+        hy: {
+            min: 'րոպե', empty: 'Դեռ ծառայություն ընտրված չէ, սիրելիս...',
+            alertService: 'Խնդրում ենք ընտրել առնվազն մեկ ծառայություն, սիրելիս։',
+            alertName: 'Խնդրում ենք գրել ձեր անունը, սիրելիս։',
+            checking: 'Ստուգում ենք ժամերը...', open: 'Բաց ենք — եկեք ներս, սիրելիս',
+            closed: 'Փակ է — կդիմավորենք երեքշաբթի', flexible: 'Ճկուն',
+            waGreeting: 'Բարև Ձեզ Maison Rosavelle ✨', waIntro: 'Ցանկանում եմ ամրագրել այց:',
+            waServices: 'Ծառայություններ', waTotal: 'Ընդամենը', waDuration: 'Տևողություն', waGuest: 'Հյուր',
+            waPhone: 'Հեռախոս', waDate: 'Նախընտրելի ամսաթիվ', waTime: 'Նախընտրելի ժամ', waNotes: 'Նշումներ',
+            waThanks: 'Շնորհակալություն։', locale: 'hy-AM',
+            phName: 'Ձեր անուն ազգանունը', phNotes: 'Նախապատվություններ, ալերգիաներ կամ նշումներ մեր վարպետների համար...'
+        },
+        ru: {
+            min: 'мин', empty: 'Пока не выбрано ни одной услуги, дорогая...',
+            alertService: 'Пожалуйста, выберите хотя бы одну услугу, дорогая.',
+            alertName: 'Пожалуйста, введите ваше имя, дорогая.',
+            checking: 'Проверяем часы...', open: 'Мы открыты — заходите, дорогая',
+            closed: 'Закрыто — ждём вас во вторник', flexible: 'Гибко',
+            waGreeting: 'Добрый день, Maison Rosavelle ✨', waIntro: 'Я хотела бы записаться на приём:',
+            waServices: 'Услуги', waTotal: 'Итого', waDuration: 'Длительность', waGuest: 'Гость',
+            waPhone: 'Телефон', waDate: 'Желаемая дата', waTime: 'Желаемое время', waNotes: 'Заметки',
+            waThanks: 'Большое спасибо!', locale: 'ru-RU',
+            phName: 'Ваше имя и фамилия', phNotes: 'Пожелания, аллергии или заметки для наших мастеров...'
+        }
+    };
+    function L() { return I18N[getLang()]; }
+
+    /* ============================================
+       SCROLL REVEAL (with safe fallback)
+       ============================================ */
+    var revealElements = document.querySelectorAll('.mr-site .reveal');
+    if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+        revealElements.forEach(function (el) { revealObserver.observe(el); });
+    } else {
+        revealElements.forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    /* ============================================
+       SERVICE PICKER (language-aware names)
+       ============================================ */
+    function estimateDuration(price) {
+        if (price <= 25) return 30;
+        if (price <= 50) return 45;
+        if (price <= 80) return 60;
+        if (price <= 150) return 90;
+        return 120;
+    }
+
+    var serviceLists = document.querySelectorAll('.mr-site .service-list');
+    serviceLists.forEach(function (list) {
+        list.querySelectorAll('li').forEach(function (li) {
+            var nameEl = li.querySelector('.name');
+            var priceEl = li.querySelector('.price');
+            if (!nameEl || !priceEl) return;
+
+            var names = {};
+            LANGS.forEach(function (k) {
+                var s = nameEl.querySelector('.text-' + k);
+                if (s) names[k] = s.textContent.trim().replace(/\s+/g, ' ');
+            });
+            var price = parseInt(priceEl.textContent.replace('€', ''), 10);
+
+            var checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.dataset.names = JSON.stringify(names);
+            checkbox.dataset.price = price;
+            checkbox.dataset.duration = estimateDuration(price);
+
+            li.style.cursor = 'pointer';
+            li.insertBefore(checkbox, li.firstChild);
+            li.addEventListener('click', function (e) {
+                if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+                updateSummary();
+            });
+        });
+    });
+
+    function shortName(cb) {
+        var names = JSON.parse(cb.dataset.names || '{}');
+        var full = names[getLang()] || names.en || '';
+        return full.split('—')[0].trim();
+    }
+
+    var summaryList = document.getElementById('summaryList');
+    var totalPriceEl = document.getElementById('totalPrice');
+    var totalDurationEl = document.getElementById('totalDuration');
+    var serviceCountEl = document.getElementById('serviceCount');
+
+    function updateSummary() {
+        var checkboxes = document.querySelectorAll('.mr-site .service-list input[type="checkbox"]');
+        var selected = Array.prototype.filter.call(checkboxes, function (cb) { return cb.checked; });
+        summaryList.innerHTML = '';
+
+        if (selected.length === 0) {
+            var emptyLi = document.createElement('li');
+            emptyLi.className = 'empty';
+            emptyLi.textContent = L().empty;
+            summaryList.appendChild(emptyLi);
+            totalPriceEl.textContent = '0';
+            totalDurationEl.textContent = '0 ' + L().min;
+            serviceCountEl.textContent = '0';
+            return;
+        }
+
+        var total = 0, duration = 0;
+        selected.forEach(function (cb) {
+            var price = parseInt(cb.dataset.price, 10);
+            var dur = parseInt(cb.dataset.duration, 10);
+            total += price; duration += dur;
+            var li = document.createElement('li');
+            var n = document.createElement('span'); n.textContent = shortName(cb);
+            var p = document.createElement('span'); p.textContent = '€' + price;
+            li.appendChild(n); li.appendChild(p);
+            summaryList.appendChild(li);
+        });
+
+        totalPriceEl.textContent = total;
+        totalDurationEl.textContent = duration + ' ' + L().min;
+        serviceCountEl.textContent = selected.length;
+        updateAppointmentDetails();
+    }
+
+    /* ============================================
+       TIME SLOTS
+       ============================================ */
+    var timeSlots = document.querySelectorAll('.mr-site .time-slot');
+    var selectedTime = null;
+    timeSlots.forEach(function (slot) {
+        slot.addEventListener('click', function () {
+            if (slot.classList.contains('unavailable')) return;
+            timeSlots.forEach(function (s) { s.classList.remove('selected'); });
+            slot.classList.add('selected');
+            selectedTime = slot.dataset.time;
+            updateAppointmentDetails();
+        });
+    });
+
+    /* ============================================
+       APPOINTMENT DETAILS
+       ============================================ */
+    var dateInput = document.getElementById('appointmentDate');
+    var nameInput = document.getElementById('clientName');
+    var notesInput = document.getElementById('clientNotes');
+    var phoneInput = document.getElementById('clientPhone');
+
+    dateInput.min = new Date().toISOString().split('T')[0];
+    dateInput.addEventListener('change', updateAppointmentDetails);
+    nameInput.addEventListener('input', updateAppointmentDetails);
+
+    function updateAppointmentDetails() {
+        var details = document.getElementById('appointmentDetails');
+        var hasContent = dateInput.value || selectedTime || nameInput.value.trim();
+        if (hasContent) {
+            details.style.display = 'block';
+            document.getElementById('summaryDate').textContent = dateInput.value ? formatDate(dateInput.value) : '—';
+            document.getElementById('summaryTime').textContent = selectedTime || '—';
+            document.getElementById('summaryName').textContent = nameInput.value.trim() || '—';
+        } else {
+            details.style.display = 'none';
+        }
+    }
+
+    function formatDate(dateStr) {
+        var d = new Date(dateStr);
+        var options = { weekday: 'short', day: 'numeric', month: 'short' };
+        return d.toLocaleDateString(L().locale, options);
+    }
+
+    /* ============================================
+       CONFIRMATION FLOW (exposed for inline onclick)
+       ============================================ */
+    function confirmBooking(e) {
+        e.preventDefault();
+        var selected = Array.prototype.filter.call(
+            document.querySelectorAll('.mr-site .service-list input[type="checkbox"]'),
+            function (cb) { return cb.checked; }
+        );
+        if (selected.length === 0) { alert(L().alertService); return; }
+        if (!nameInput.value.trim()) { alert(L().alertName); nameInput.focus(); return; }
+        document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    function sendWhatsApp() {
+        var selected = Array.prototype.filter.call(
+            document.querySelectorAll('.mr-site .service-list input[type="checkbox"]'),
+            function (cb) { return cb.checked; }
+        );
+        var total = 0, duration = 0;
+        var lines = selected.map(function (cb) {
+            var p = parseInt(cb.dataset.price, 10);
+            var d = parseInt(cb.dataset.duration, 10);
+            total += p; duration += d;
+            return '• ' + shortName(cb) + ' — €' + p;
+        });
+
+        var t = L();
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var date = dateInput.value ? formatDate(dateInput.value) : t.flexible;
+        var time = selectedTime || t.flexible;
+        var notes = notesInput.value.trim();
+
+        var msg = t.waGreeting + '\n\n';
+        msg += t.waIntro + '\n\n';
+        msg += '*' + t.waServices + ':*\n' + lines.join('\n') + '\n\n';
+        msg += '*' + t.waTotal + ':* €' + total + '\n';
+        msg += '*' + t.waDuration + ':* ' + duration + ' ' + t.min + '\n\n';
+        msg += '*' + t.waGuest + ':* ' + name + '\n';
+        if (phone) msg += '*' + t.waPhone + ':* ' + phone + '\n';
+        msg += '*' + t.waDate + ':* ' + date + '\n';
+        msg += '*' + t.waTime + ':* ' + time + '\n';
+        if (notes) msg += '\n*' + t.waNotes + ':* ' + notes + '\n';
+        msg += '\n' + t.waThanks;
+
+        window.open('https://wa.me/390212345678?text=' + encodeURIComponent(msg), '_blank');
+        closeModal();
+    }
+
+    window.confirmBooking = confirmBooking;
+    window.closeModal = closeModal;
+    window.sendWhatsApp = sendWhatsApp;
+
+    /* ============================================
+       OPEN NOW STATUS (Milan time)
+       ============================================ */
+    function updateStatus() {
+        var now = new Date();
+        var milanHour = parseInt(new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Rome' })).getHours(), 10);
+        var milanDay = parseInt(new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Rome' })).getDay(), 10);
+        var isOpen = milanDay >= 2 && milanDay <= 6 && milanHour >= 10 && milanHour < 19;
+        var dot = document.getElementById('statusDot');
+        var text = document.getElementById('statusText');
+        if (isOpen) { dot.classList.remove('closed'); text.textContent = L().open; }
+        else { dot.classList.add('closed'); text.textContent = L().closed; }
+    }
+
+    /* ============================================
+       APPLY LANGUAGE (placeholders + dynamic text)
+       ============================================ */
+    function applyLanguage() {
+        nameInput.placeholder = L().phName;
+        notesInput.placeholder = L().phNotes;
+        updateSummary();
+        updateAppointmentDetails();
+        updateStatus();
+    }
+
+    applyLanguage();
+    setInterval(updateStatus, 60000);
+
+    /* Re-apply instantly if a translation app changes html[lang] without reload */
+    if ('MutationObserver' in window) {
+        new MutationObserver(applyLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+
+    document.getElementById('confirmModal').addEventListener('click', function (e) {
+        if (e.target.id === 'confirmModal') closeModal();
+    });
+})();
+</script>
