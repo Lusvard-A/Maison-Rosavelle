@@ -75,10 +75,43 @@ html[lang^="hy"] .text-am { display: inline; }
 html[lang^="ru"] .text-en { display: none; }
 html[lang^="ru"] .text-ru { display: inline; }
 
-/* Specific block-level elements if needed */
-html[lang^="it"] .block-text-it { display: block; }
-html[lang^="hy"] .block-text-am { display: block; }
-html[lang^="ru"] .block-text-ru { display: block; }
+
+/* ============================================
+   LANGUAGE SWITCHER
+   ============================================ */
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(232, 212, 160, 0.2);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--beige);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0.6;
+    padding: 0;
+}
+
+.lang-btn:hover, .lang-btn.active {
+    color: var(--champagne);
+    opacity: 1;
+}
+
+.lang-divider {
+    color: rgba(232, 212, 160, 0.3);
+    font-size: 0.85rem;
+    user-select: none;
+}
 
 
 /* ============================================
@@ -237,7 +270,6 @@ nav ul li a:hover::after { width: 100%; }
     background: var(--black);
 }
 
-/* NEW HERO BACKGROUND */
 .hero-bg {
     position: absolute;
     inset: 0;
@@ -533,7 +565,7 @@ section {
 }
 
 /* ============================================
-   FRAMED LIGHT SECTIONS — Black ramka around beige content
+   FRAMED LIGHT SECTIONS
    ============================================ */
 .framed-section {
     position: relative;
@@ -555,7 +587,6 @@ section {
         0 30px 80px rgba(0, 0, 0, 0.4);
 }
 
-/* Black corner ornaments */
 .framed-section .frame-container::before,
 .framed-section .frame-container::after {
     content: '';
@@ -581,7 +612,6 @@ section {
     border-top: none;
 }
 
-/* Additional corner ornaments via inner wrapper */
 .frame-corners {
     position: relative;
 }
@@ -611,7 +641,6 @@ section {
     border-top: none;
 }
 
-/* Decorative black corner flourishes (SVG-like) */
 .corner-ornament {
     position: absolute;
     width: 80px;
@@ -1593,6 +1622,8 @@ footer {
 @media (max-width: 768px) {
     nav ul:not(.nav-social) { display: none; }
     .nav-social { margin-left: auto; padding-left: 0; border: none; }
+    .lang-switcher { margin-left: 0.5rem; padding-left: 0.5rem; }
+    .lang-btn { font-size: 0.75rem; }
     .hero h1 { font-size: 4.5rem; }
     .hero { padding: 6rem 1rem 3rem; }
     section { padding: 5rem 1rem; }
@@ -1663,6 +1694,18 @@ footer {
                 </a>
             </li>
         </ul>
+        
+        <!-- LANGUAGE SWITCHER -->
+        <div class="lang-switcher">
+            <button type="button" onclick="setLang('en')" class="lang-btn" data-lang="en">EN</button>
+            <span class="lang-divider">|</span>
+            <button type="button" onclick="setLang('it')" class="lang-btn" data-lang="it">IT</button>
+            <span class="lang-divider">|</span>
+            <button type="button" onclick="setLang('hy')" class="lang-btn" data-lang="hy">AM</button>
+            <span class="lang-divider">|</span>
+            <button type="button" onclick="setLang('ru')" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
         <div class="nav-social">
             <a href="https://wa.me/390212345678" target="_blank" aria-label="WhatsApp">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1681,7 +1724,7 @@ footer {
 </nav>
 
 <!-- ============================================
-     HERO — Cinematic Reveal (NEW PHOTO)
+     HERO — Cinematic Reveal
      ============================================ -->
 <section class="hero">
     <div class="hero-bg"></div>
@@ -1728,12 +1771,11 @@ footer {
 </section>
 
 <!-- ============================================
-     THE ATELIER — Framed light section with black ramka
+     THE ATELIER
      ============================================ -->
 <div class="framed-section reveal" id="atelier">
     <div class="frame-container">
         <div class="frame-corners">
-            <!-- Corner ornaments -->
             <span class="corner-ornament top-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
             <span class="corner-ornament top-right"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
             <span class="corner-ornament bottom-left"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5,5 L35,5 M5,5 L5,35"/><path d="M5,5 Q20,20 35,5 M5,5 Q20,20 5,35"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></svg></span>
@@ -1771,13 +1813,13 @@ footer {
                         <p>
                             <span class="text-en">Nestled in the heart of Milano, Maison Rosavelle has welcomed distinguished ladies and gentlemen for over four decades. Our atelier is a sanctuary — velvet chairs, gilded mirrors, and the soft scent of rosewater lingering in the air.</span>
                             <span class="text-it">Immerso nel cuore di Milano, Maison Rosavelle ha accolto dame e gentiluomini distinti per oltre quattro decenni. Il nostro atelier è un santuario — sedie di velluto, specchi dorati e il delicato profumo dell'acqua di rose che aleggia nell'aria.</span>
-                            <span class="text-am">Տեղակայված Միլանի սրտում՝ Maison Rosavelle-ը ավելի քան 40 տարի բարի եկողներ է ընդունել։ Մեր արվեստանոցը ապաստարան է — թավշյա աթոռներ, ոսկեգույն հայելիներ և վարդի ջրի նուրբ բույրը օդում։</span>
-                            <span class="text-ru">Расположенный в самом сердце Милана, Maison Rosavelle более четырех десятилетий приветствует изысканных дам и господ. Наше ателье — это святилище: бархатные кресла, позолоченные зеркала и нежный аромат розовой воды, витający в воздухе.</span>
+                            <span class="text-am">Տեղակայված Միլանի սրտում՝ Maison Rosavelle-ը ավելի քան 40 տարի բարի եկողներ է ընդունել։ Մեր արվեստանոցը ապաստարան է՝ թավշյա աթոռներ, ոսկեգույն հայելիներ և վարդի ջրի նուրբ բույրը օդում։</span>
+                            <span class="text-ru">Расположенный в самом сердце Милана, Maison Rosavelle более четырех десятилетий приветствует изысканных дам и господ. Наше ателье — это святилище: бархатные кресла, позолоченные зеркала и нежный аромат розовой воды, витающий в воздухе.</span>
                         </p>
                         <p>
                             <span class="text-en">Here, every treatment is a ritual. Every client, a muse. We believe beauty is not made in haste, but coaxed slowly — like a sonnet, like a symphony, like a perfectly tailored suit from the Quadrilatero della Moda.</span>
                             <span class="text-it">Qui, ogni trattamento è un rituale. Ogni cliente, una musa. Crediamo che la bellezza non si faccia in fretta, ma venga accarezzata lentamente — come un sonetto, come una sinfonia, come un abito perfettamente sartoriale del Quadrilatero della Moda.</span>
-                            <span class="text-am">Այստեղ յուրաքանչյուր խնամք կատարում է։ Յուրաքանչյուր հաճախորդ՝ մուսա։ Մենք հավատում ենք, որ գեղեցկությունը չի ստեղծվում շտապով, այլ դանդաղ է հմայվում — ինչպես սոնետ, ինչպես սիմֆոնիա, ինչպես կատարյալ հագուստ Քառակուսիից։</span>
+                            <span class="text-am">Այստեղ յուրաքանչյուր խնամք ծես է։ Յուրաքանչյուր հաճախորդ՝ մուսա։ Մենք հավատում ենք, որ գեղեցկությունը չի ստեղծվում շտապով, այլ դանդաղ է հմայվում՝ ինչպես սոնետ, ինչպես սիմֆոնիա, ինչպես կատարյալ հագուստ Քառակուսիից։</span>
                             <span class="text-ru">Здесь каждая процедура — это ритуал. Каждый клиент — муза. Мы верим, что красота создается не в спешке, а медленно, как сонет, симфония или идеально сшитый костюм из Квадрата моды.</span>
                         </p>
                         <p style="color: var(--gold-dark); font-style: italic; font-size: 1.2rem;">
@@ -1795,7 +1837,7 @@ footer {
 </div>
 
 <!-- ============================================
-     SERVICES — Framed light section
+     SERVICES
      ============================================ -->
 <div class="framed-section reveal" id="services">
     <div class="frame-container">
@@ -1817,7 +1859,7 @@ footer {
                     <p class="section-subtitle">
                         <span class="text-en">Six rituals of beauty — each one a small ceremony, performed with devotion.</span>
                         <span class="text-it">Sei rituali di bellezza — ognuno una piccola cerimonia, eseguita con devozione.</span>
-                        <span class="text-am">Վեց գեղեցկության ծես — յուրաքանչյուրը փոքր արարողություն է, կատարված նվիրվածությամբ։</span>
+                        <span class="text-am">Վեց գեղեցկության ծես՝ յուրաքանչյուրը փոքր արարողություն է, կատարված նվիրվածությամբ։</span>
                         <span class="text-ru">Шесть ритуалов красоты — каждый из них маленькая церемония, выполненная с преданностью.</span>
                     </p>
                     <div class="filigree">
@@ -1862,7 +1904,7 @@ footer {
                                 <li><span class="name"><span class="text-en">Curls / waves styling</span><span class="text-it">Acconciatura onde</span><span class="text-am">Խորհրդանիշներ / Ալիքներ</span><span class="text-ru">Стайлинг локонов / волн</span> <span class="it">— Acconciatura onde</span></span><span class="price">€40</span></li>
                                 <li><span class="name"><span class="text-en">Root coloring</span><span class="text-it">Colore ricrescita</span><span class="text-am">Արմատների գունավորում</span><span class="text-ru">Окрашивание корней</span> <span class="it">— Colore ricrescita</span></span><span class="price">€40</span></li>
                                 <li><span class="name"><span class="text-en">Full hair coloring</span><span class="text-it">Colore completo</span><span class="text-am">Ամբողջական գունավորում</span><span class="text-ru">Полное окрашивание</span> <span class="it">— Colore completo</span></span><span class="price">€65</span></li>
-                                <li><span class="name"><span class="text-en">Balayage</span><span class="text-it">Balayage</span><span class="text-am">Балеаяж</span><span class="text-ru">Балаяж</span> <span class="it">— Balayage</span></span><span class="price">€120</span></li>
+                                <li><span class="name"><span class="text-en">Balayage</span><span class="text-it">Balayage</span><span class="text-am">Բալայաժ</span><span class="text-ru">Балаяж</span> <span class="it">— Balayage</span></span><span class="price">€120</span></li>
                                 <li><span class="name"><span class="text-en">Deep conditioning</span><span class="text-it">Maschera ristrutturante</span><span class="text-am">Խորը խնամք</span><span class="text-ru">Глубокое восстановление</span> <span class="it">— Maschera ristrutturante</span></span><span class="price">€20</span></li>
                                 <li><span class="name"><span class="text-en">Bond repair</span><span class="text-it">Trattamento ricostruzione</span><span class="text-am">Կապերի վերականգնում</span><span class="text-ru">Восстановление связей</span> <span class="it">— Trattamento ricostruzione</span></span><span class="price">€40</span></li>
                                 <li><span class="name"><span class="text-en">Keratin smoothing</span><span class="text-it">Cheratina</span><span class="text-am">Կերատինային հարթեցում</span><span class="text-ru">Кератиновое выпрямление</span> <span class="it">— Cheratina</span></span><span class="price">€180</span></li>
@@ -1933,7 +1975,7 @@ footer {
                             <p class="description">
                                 <span class="text-en">Tiny canvases, steady hands, and the most delicate finishes. Our nail artists treat each fingertip as a small work of art — because, in a way, it is.</span>
                                 <span class="text-it">Piccole tele, mani ferme e le finiture più delicate. I nostri artisti delle unghie trattano ogni dito come una piccola opera d'arte — perché, in un certo senso, lo è.</span>
-                                <span class="text-am">Փոքրիկ կտավներ, կայուն ձեռքեր և ամենանուրբ ավարտներ։ Մեր եղունգների վարպետները յուրաքանչյուր մատը դիտարկում են որպես փոքրիկ արվեստի գործ — որովհետև, իրոք, այդպես էլ է։</span>
+                                <span class="text-am">Փոքրիկ կտավներ, կայուն ձեռքեր և ամենանուրբ ավարտներ։ Մեր եղունգների վարպետները յուրաքանչյուր մատը դիտարկում են որպես փոքրիկ արվեստի գործ՝ որովհետև, իրոք, այդպես էլ է։</span>
                                 <span class="text-ru">Крошечные холсты, твердые руки и самые деликатные покрытия. Наши мастера по ногтям относятся к каждому пальцу как к маленькому произведению искусства — потому что так оно и есть.</span>
                             </p>
                             <ul class="service-list">
@@ -1963,20 +2005,20 @@ footer {
                             <h3>
                                 <span class="text-en">Eyebrows &amp; Eyelashes</span>
                                 <span class="text-it">Sopracciglia e Ciglia</span>
-                                <span class="text-am">Հոնքեր և Հոնքեր</span>
+                                <span class="text-am">Հոնքեր և Թարթիչներ</span>
                                 <span class="text-ru">Брови и Ресницы</span>
                             </h3>
                             <span class="it-name">Sopracciglia e Ciglia</span>
                             <p class="description">
                                 <span class="text-en">The frame of the face, the flutter of a glance — these small details speak volumes. We shape, lift, and define with the precision of a calligrapher.</span>
                                 <span class="text-it">La cornice del viso, il battito di uno sguardo — questi piccoli dettagli dicono molto. Modelliamo, solleviamo e definiamo con la precisione di un calligrafo.</span>
-                                <span class="text-am">Դեմքի շրջանակը, հայացքի թռիչքը — այս փոքրիկ մանրամասները շատ բան են ասում։ Մենք ձևավորում ենք, բարձրացնում և սահմանում կալիգրաֆիստի ճշգրտությամբ։</span>
+                                <span class="text-am">Դեմքի շրջանակը, հայացքի թռիչքը՝ այս փոքրիկ մանրամասները շատ բան են ասում։ Մենք ձևավորում ենք, բարձրացնում և սահմանում կալիգրաֆիստի ճշգրտությամբ։</span>
                                 <span class="text-ru">Рамка лица, трепет взгляда — эти маленькие детали говорят о многом. Мы придаем форму, поднимаем и определяем с точностью каллиграфа.</span>
                             </p>
                             <ul class="service-list">
                                 <li><span class="name"><span class="text-en">Eyebrow shaping</span><span class="text-it">Forma sopracciglia</span><span class="text-am">Հոնքերի ձևավորում</span><span class="text-ru">Коррекция бровей</span> <span class="it">— Forma sopracciglia</span></span><span class="price">€15</span></li>
                                 <li><span class="name"><span class="text-en">Brow lamination</span><span class="text-it">Laminazione sopracciglia</span><span class="text-am">Հոնքերի լամինացիա</span><span class="text-ru">Ламинирование бровей</span> <span class="it">— Laminazione sopracciglia</span></span><span class="price">€50</span></li>
-                                <li><span class="name"><span class="text-en">Lash lift</span><span class="text-it">Laminazione ciglia</span><span class="text-am">Հոնքերի լիֆտինգ</span><span class="text-ru">Ламинирование ресниц</span> <span class="it">— Laminazione ciglia</span></span><span class="price">€50</span></li>
+                                <li><span class="name"><span class="text-en">Lash lift</span><span class="text-it">Laminazione ciglia</span><span class="text-am">Թարթիչների լիֆտինգ</span><span class="text-ru">Ламинирование ресниц</span> <span class="it">— Laminazione ciglia</span></span><span class="price">€50</span></li>
                             </ul>
                         </div>
                     </div>
@@ -2007,13 +2049,13 @@ footer {
                             <p class="description">
                                 <span class="text-en">A ritual as old as the Renaissance itself — cleanse, nourish, restore. Our facials are whispered to turn back time by a decade. Perhaps two.</span>
                                 <span class="text-it">Un rituale antico quanto il Rinascimento stesso — pulisci, nutri, ripristina. Si sussurra che i nostri trattamenti viso facciano tornare indietro il tempo di un decennio. Forse due.</span>
-                                <span class="text-am">Ծես, որքան հին է Վերածնունդը — մաքրիր, սնուցիր, վերականգնիր։ Մեր դեմքի խնամքը, իբր, հետ է տանում ժամանակը տասնամյակով։ Հավանաբար երկուսով։</span>
+                                <span class="text-am">Ծես, որքան հին է Վերածնունդը՝ մաքրիր, սնուցիր, վերականգնիր։ Մեր դեմքի խնամքը, իբր, հետ է տանում ժամանակը տասնամյակով։ Հավանաբար երկուսով։</span>
                                 <span class="text-ru">Ритуал, столь же древний, как само Возрождение — очистите, питайте, восстановите. Говорят, что наши процедуры для лица возвращают время на десятилетие назад. Возможно, два.</span>
                             </p>
                             <ul class="service-list">
                                 <li><span class="name"><span class="text-en">Deep facial cleansing</span><span class="text-it">Pulizia viso profonda</span><span class="text-am">Խորը մաքրում</span><span class="text-ru">Глубокая чистка лица</span> <span class="it">— Pulizia viso profonda</span></span><span class="price">€55</span></li>
                                 <li><span class="name"><span class="text-en">Hydrating facial</span><span class="text-it">Trattamento idratante</span><span class="text-am">Խոնավացնող դիմակ</span><span class="text-ru">Увлажняющая маска</span> <span class="it">— Trattamento idratante</span></span><span class="price">€60</span></li>
-                                <li><span class="name"><span class="text-en">Anti-aging facial</span><span class="text-it">Trattamento anti-età</span><span class="text-am">Հակատարքի դիմակ</span><span class="text-ru">Антивозрастной уход</span> <span class="it">— Trattamento anti-età</span></span><span class="price">€85</span></li>
+                                <li><span class="name"><span class="text-en">Anti-aging facial</span><span class="text-it">Trattamento anti-età</span><span class="text-am">Հակատարիքային խնամք</span><span class="text-ru">Антивозрастной уход</span> <span class="it">— Trattamento anti-età</span></span><span class="price">€85</span></li>
                             </ul>
                         </div>
                     </div>
@@ -2044,7 +2086,7 @@ footer {
                             <p class="description">
                                 <span class="text-en">The body remembers. Let our therapists release what the day has stored — tension, fatigue, the quiet weight of being. You will leave lighter.</span>
                                 <span class="text-it">Il corpo ricorda. Lascia che i nostri terapeuti rilascino ciò che la giornata ha immagazzinato — tensione, stanchezza, il peso silenzioso dell'essere. Te ne andrai più leggera.</span>
-                                <span class="text-am">Մարմինը հիշում է։ Թող մեր թերապևտները ազատագրեն օրվա կուտակումները — լարվածություն, հոգնածություն, գոյության լուռ կշիռը։ Դուք կհեռանաք ավելի թեթև։</span>
+                                <span class="text-am">Մարմինը հիշում է։ Թող մեր թերապևտները ազատագրեն օրվա կուտակումները՝ լարվածություն, հոգնածություն, գոյության լուռ կշիռը։ Դուք կհեռանաք ավելի թեթև։</span>
                                 <span class="text-ru">Тело помнит. Позвольте нашим терапевтам снять накопленное за день — напряжение, усталость, тихую тяжесть бытия. Вы уйдете легче.</span>
                             </p>
                             <ul class="service-list">
@@ -2061,7 +2103,7 @@ footer {
 </div>
 
 <!-- ============================================
-     MEET THE ARTISTS — Framed light section
+     MEET THE ARTISTS
      ============================================ -->
 <div class="framed-section reveal" id="artists">
     <div class="frame-container">
@@ -2083,7 +2125,7 @@ footer {
                     <p class="section-subtitle">
                         <span class="text-en">Each hand in our atelier has been trained in the old ways — with patience, precision, and a great deal of love.</span>
                         <span class="text-it">Ogni mano nel nostro atelier è stata formata nei vecchi modi — con pazienza, precisione e tanto amore.</span>
-                        <span class="text-am">Մեր արվեստանոցի յուրաքանչյուր ձեռք վարժեցվել է հին եղանակներով — համբերությամբ, ճշգրտությամբ և մեծ սիրով։</span>
+                        <span class="text-am">Մեր արվեստանոցի յուրաքանչյուր ձեռք վարժեցվել է հին եղանակներով՝ համբերությամբ, ճշգրտությամբ և մեծ սիրով։</span>
                         <span class="text-ru">Каждая рука в нашем ателье обучена старым методам — с терпением, точностью и большой любовью.</span>
                     </p>
                     <div class="filigree">
@@ -2231,7 +2273,7 @@ footer {
 </div>
 
 <!-- ============================================
-     GALLERY — Framed light section
+     GALLERY
      ============================================ -->
 <div class="framed-section reveal" id="gallery">
     <div class="frame-container">
@@ -2253,7 +2295,7 @@ footer {
                     <p class="section-subtitle">
                         <span class="text-en">A glimpse into the world of Maison Rosavelle — where every visit is a small celebration.</span>
                         <span class="text-it">Uno sguardo nel mondo di Maison Rosavelle — dove ogni visita è una piccola celebrazione.</span>
-                        <span class="text-am">Ակնարկ Maison Rosavelle-ի աշխարհ — որտեղ յուրաքանչյուր այցելություն փոքրիկ տոն է։</span>
+                        <span class="text-am">Ակնարկ Maison Rosavelle-ի աշխարհ՝ որտեղ յուրաքանչյուր այցելություն փոքրիկ տոն է։</span>
                         <span class="text-ru">Взгляд в мир Maison Rosavelle — где каждый визит является небольшим праздником.</span>
                     </p>
                     <div class="filigree">
@@ -2316,7 +2358,7 @@ footer {
 </div>
 
 <!-- ============================================
-     TESTIMONIALS — Framed light section
+     TESTIMONIALS
      ============================================ -->
 <div class="framed-section reveal">
     <div class="frame-container">
@@ -2359,7 +2401,7 @@ footer {
                         <p class="note-text">
                             <span class="text-en">The anti-aging facial was a dream. I fell asleep, woke up glowing, and was offered prosecco. Eleven out of ten, darling.</span>
                             <span class="text-it">Il trattamento anti-età è stato un sogno. Mi sono addormentata, mi sono svegliata radiosa e mi hanno offerto del prosecco. Undici su dieci, tesoro.</span>
-                            <span class="text-am">Հակատարքի դիմակը երազ էր։ Ես քնեցի, արթնացա փայլուն և առաջարկեցին պրոսեկո։ Տասնմեկը տասից, սիրելիս։</span>
+                            <span class="text-am">Հակատարիքային դիմակը երազ էր։ Ես քնեցի, արթնացա փայլուն և առաջարկեցին պրոսեկո։ Տասնմեկը տասից, սիրելիս։</span>
                             <span class="text-ru">Антивозрастная маска была сном. Я уснула, проснулась сияющей, и мне предложили просекко. Одиннадцать из десяти, дорогая.</span>
                         </p>
                         <p class="note-author">— Miss Amélie R.</p>
@@ -2369,7 +2411,7 @@ footer {
                         <p class="note-text">
                             <span class="text-en">Maison Rosavelle is not a salon — it is a sanctuary. Rosavelle herself styled my wedding hair. I wept. Beautifully.</span>
                             <span class="text-it">Maison Rosavelle non è un salone — è un santuario. Rosavelle in persona ha acconciato i miei capelli da sposa. Ho pianto. Meravigliosamente.</span>
-                            <span class="text-am">Maison Rosavelle-ը սրահ չէ — այն ապաստարան է։ Ռոզավելլեն ինքն էր ձևավորել իմ հարսանեկան մազերը։ Ես լաց եղա։ Գեղեցիկ։</span>
+                            <span class="text-am">Maison Rosavelle-ը սրահ չէ՝ այն ապաստարան է։ Ռոզավելլեն ինքն էր ձևավորել իմ հարսանեկան մազերը։ Ես լաց եղա։ Գեղեցիկ։</span>
                             <span class="text-ru">Maison Rosavelle — это не салон, это святилище. Сама Розавелль сделала мне свадебную прическу. Я плакала. Прекрасно.</span>
                         </p>
                         <p class="note-author">— Mrs. Charlotte D.</p>
@@ -2381,7 +2423,7 @@ footer {
 </div>
 
 <!-- ============================================
-     BOOKING — Framed light section
+     BOOKING
      ============================================ -->
 <div class="framed-section reveal" id="booking">
     <div class="frame-container">
@@ -2570,7 +2612,7 @@ footer {
 </div>
 
 <!-- ============================================
-     VISIT US — Dark section (no frame needed)
+     VISIT US
      ============================================ -->
 <section class="visit reveal">
     <div class="section-container">
@@ -2585,7 +2627,7 @@ footer {
             <p class="section-subtitle">
                 <span class="text-en">We keep a small book. Appointments are cherished — and kindly requested in advance.</span>
                 <span class="text-it">Teniamo un piccolo registro. Gli appuntamenti sono preziosi — e cortesemente richiesti in anticipo.</span>
-                <span class="text-am">Մենք ունենք փոքրիկ գիրք։ Հանդիպումները գնահատված են — և խնդրում ենք նախապես գրանցվել։</span>
+                <span class="text-am">Մենք ունենք փոքրիկ գիրք։ Հանդիպումները գնահատված են՝ և խնդրում ենք նախապես գրանցվել։</span>
                 <span class="text-ru">У нас есть небольшая книга. Визиты ценятся — и мы просим записываться заранее.</span>
             </p>
         </div>
@@ -2689,7 +2731,7 @@ footer {
 
 <script>
 /* ============================================
-   LANGUAGE DETECTION HELPER
+   LANGUAGE DETECTION & SWITCHER
    ============================================ */
 function getCurrentLang() {
     const lang = document.documentElement.lang || 'en';
@@ -2697,6 +2739,16 @@ function getCurrentLang() {
     if (lang.startsWith('hy')) return 'am';
     if (lang.startsWith('ru')) return 'ru';
     return 'en';
+}
+
+function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    localStorage.setItem('maison_lang', lang);
+    updateStatus();
+    updateSummary();
 }
 
 const translations = {
@@ -2774,6 +2826,14 @@ const translations = {
     }
 };
 
+// Initialize on load
+document.addEventListener('DOMContentLoaded', () => {
+    const htmlLang = document.documentElement.lang;
+    const supportedLangs = ['en', 'it', 'hy', 'ru'];
+    const initialLang = supportedLangs.includes(htmlLang) ? htmlLang : (localStorage.getItem('maison_lang') || 'en');
+    setLang(initialLang);
+});
+
 /* ============================================
    SCROLL REVEAL
    ============================================ */
@@ -2796,31 +2856,23 @@ serviceLists.forEach(list => {
         const priceEl = li.querySelector('.price');
         if (!nameEl || !priceEl) return;
 
-        // Get visible text based on current language
         const lang = getCurrentLang();
         let nameText = '';
-        
-        // Try to find specific language span inside .name
         const spans = nameEl.querySelectorAll(`.text-${lang}`);
         if(spans.length > 0) {
              nameText = spans[0].textContent.trim();
         } else {
-             // Fallback to English or general text content
              const enSpan = nameEl.querySelector('.text-en');
              if(enSpan) nameText = enSpan.textContent.trim();
              else nameText = nameEl.textContent.trim().replace(/\s*—\s*/g, ' — ');
         }
         
-        // Clean up the Italian part if present in the same span structure logic above might have missed it
-        // Actually, simpler approach for dataset: store base english name for logic, but display handles translation
-        
-        const name = nameText.replace(/ — .*$/, ''); // Remove Italian suffix if captured together
-        
+        const name = nameText.replace(/ — .*$/, '');
         const price = parseInt(priceEl.textContent.replace('€', ''));
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.dataset.name = name; // Store clean name for summary
+        checkbox.dataset.name = name;
         checkbox.dataset.price = price;
         checkbox.dataset.duration = estimateDuration(price);
 
